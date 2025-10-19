@@ -16,13 +16,14 @@ int main(){
     int rezimas;
     string path;
     int number;
-    // string atsakymas;
+    int pagal_ka_rusuoti;
 
     rezimas = ivadas();
 
     if(rezimas == 4){
         cout << "Iveskite, kiek eiluciu norite, kad jusu file'e butu"<< endl;
         cin >> number;
+
         generated_files(number);
         cout << "File'as su "<< number <<" eiluciu buvo sukurtas."<<endl;
         return 0;
@@ -62,11 +63,20 @@ int main(){
         }
     }
     if(rezimas == 3 || rezimas == 5){
-        file_nuskaitymas(path, rezultato_tipas, rezimas);
-        return 0;
+        if(rezimas==5){
+            cout << "Pagal ka noretumete rusiuoti duomenis?"<<endl;
+            cout << "1   pagal varda"<< endl;
+            cout << "2   pagal pavarde"<< endl;
+            cout << "3   pagal galutini pazymi"<< endl;
+            cout << flush; 
+            cin>>pagal_ka_rusuoti; 
+        } else {
+            pagal_ka_rusuoti = 0;
         }
+        file_nuskaitymas(path, rezultato_tipas, rezimas, pagal_ka_rusuoti);
+    }
     
-    sorting_values(Grupe);
+    // sorting_values(Grupe);
     lenteles_atvaizdavimas(rezultato_tipas, Grupe);
 
 }

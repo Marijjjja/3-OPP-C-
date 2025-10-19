@@ -44,7 +44,6 @@ void lenteles_atvaizdavimas(string tipas, vector<Studentas> student_vector){
              cout << left<< setw(10) << i.vardas << setw(10) << i.pav <<mean_student(i)<<"/"<<median_student(i)<<setw(10)<< endl;
             }
     }
-
 }
 
 template<typename F>

@@ -14,8 +14,7 @@ struct Studentas{
     string pav;
     vector<int> namu_darbu_balas;
     int egzas;
-    // float rez_avg;
-    // float rez_median;
+    double galutinis_balas = 0;
     };
 
 // struct Kategorizacija{
@@ -36,9 +35,9 @@ double median_calculation(vector<int> value);
 double mean_student(const Studentas& s);
 double median_student(const Studentas& s);
 
-void file_nuskaitymas(string path, string rezultato_tipas, int rezimas);
-void sorting_values(vector<Studentas>& klasiu_vektorius);
-bool comparison(Studentas &a, Studentas &b);
+void file_nuskaitymas(string path, string rezultato_tipas, int rezimas, int pagal_ka_rusuoti);
+void sorting_values(vector<Studentas>& klasiu_vektorius, int pagal_ka);
+// bool comparison(Studentas &a, Studentas &b);
 void generated_files(int n);
 void lenteles_atvaizdavimas(string tipas, vector<Studentas> student_vector);
 int ivadas();

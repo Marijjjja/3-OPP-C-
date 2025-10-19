@@ -51,7 +51,7 @@ Studentas atisitiktiniai_skaiciai(string tipas){
     return Laik; 
 }
 
-void file_nuskaitymas(string path, string rezultato_tipas, int rezimas){
+void file_nuskaitymas(string path, string rezultato_tipas, int rezimas, int pagal_ka_rusuoti){
     ifstream inFile;
     fstream output_file;
     vector<string> header;
@@ -123,7 +123,7 @@ void file_nuskaitymas(string path, string rezultato_tipas, int rezimas){
     }
     inFile.close();
 
-    sorting_values(students);
+    sorting_values(students, pagal_ka_rusuoti);
 
     // sukagorizuoti_studentai = studento_kategorizacija(students);
 
@@ -144,14 +144,18 @@ void file_nuskaitymas(string path, string rezultato_tipas, int rezimas){
             : median_calculation;
 
         for (auto& i : students) {
-            double pazymys = calc(i.namu_darbu_balas);
+            i.galutinis_balas = i.egzas*0.6 + calc(i.namu_darbu_balas)*0.4;
+        }
+        
+        sorting_values(students, pagal_ka_rusuoti);
 
-            ofstream& target = (pazymys >= 5.0) ? geri : blogi;
+        for(auto& i : students){
+            ofstream& target = (i.galutinis_balas >= 5.0) ? geri : blogi;
 
             target << left << setw(18) << i.vardas
                 << setw(18) << i.pav
-                << setw(18) << pazymys
-                << setw(18) << "yay!" << endl;
+                << setw(18) << i.galutinis_balas
+                << setw(18) << "yay!" << endl; //sita reikia sutvarkyti gale
         }
 
         geri.close();
