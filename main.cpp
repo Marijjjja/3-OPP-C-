@@ -52,11 +52,13 @@ int main(){
     for(int j=0; j<studentu_kiekis; j++){
         if(rezimas==1){
             cout<<"Iveskite studenta: "<<j+1<<"/"<<studentu_kiekis<<endl;
-            Grupe.push_back(rankinis_ivedimas(rezultato_tipas));
+            Grupe.push_back(rankinis_ivedimas(rezultato_tipas)); //redundant tas tipas
+            lenteles_atvaizdavimas(rezultato_tipas, Grupe);
         }
         else if (rezimas == 2){
             cout<<"Iveskite studenta: "<<j+1<<"/"<<studentu_kiekis<<endl;
-            Grupe.push_back(atisitiktiniai_skaiciai(rezultato_tipas));
+            Grupe.push_back(atisitiktiniai_skaiciai(rezultato_tipas)); //redundant tas tipas
+            lenteles_atvaizdavimas(rezultato_tipas, Grupe);
         }
     }
     if(rezimas == 3 || rezimas == 5){

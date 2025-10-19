@@ -14,22 +14,31 @@ struct Studentas{
     string pav;
     vector<int> namu_darbu_balas;
     int egzas;
-    float rez_avg;
-    float rez_median;
+    // float rez_avg;
+    // float rez_median;
     };
 
-struct Kategorizacija{
-    vector<Studentas> islaike;
-    vector<Studentas> neislaike;
-};
+// struct Kategorizacija{
+//     vector<Studentas> islaike;
+//     vector<Studentas> neislaike;
+// };
+
+template<typename F>
+void lentele(const vector<Studentas>& vestud_vectorctor, const string& header, F function);
 
 Studentas rankinis_ivedimas(string tipas);
 Studentas atisitiktiniai_skaiciai(string tipas);
-Kategorizacija studento_kategorizacija(vector<Studentas> vektorius);
+// Kategorizacija studento_kategorizacija(vector<Studentas> &vektorius);
+
+double mean_calculation(vector<int> value);
 double median_calculation(vector<int> value);
+
+double mean_student(const Studentas& s);
+double median_student(const Studentas& s);
+
 void file_nuskaitymas(string path, string rezultato_tipas, int rezimas);
 void sorting_values(vector<Studentas>& klasiu_vektorius);
 bool comparison(Studentas &a, Studentas &b);
 void generated_files(int n);
-void lenteles_atvaizdavimas(string tipas, vector<Studentas> vector);
+void lenteles_atvaizdavimas(string tipas, vector<Studentas> student_vector);
 int ivadas();
