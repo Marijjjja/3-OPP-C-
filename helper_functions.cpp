@@ -30,10 +30,16 @@ double median_calculation(vector<int> value){
         return (value[n/2 - 1] + value[n/2]) / 2.0;
 }
 
-void sorting_values(vector<Studentas>& klasiu_vektorius){
-    sort(klasiu_vektorius.begin(), klasiu_vektorius.end(), comparison);
+void sorting_values(vector<Studentas>& klasiu_vektorius, int pagal_ka){
+    sort(klasiu_vektorius.begin(), klasiu_vektorius.end(), [&](const Studentas &a, const Studentas &b){
+        if(pagal_ka == 1) return a.vardas < b.vardas;
+        if(pagal_ka == 2) return a.pav < b.pav;
+        if(pagal_ka == 3) return a.galutinis_balas < b.galutinis_balas;
+        return false;
+    });
 }
 
-bool comparison(Studentas &a, Studentas &b) {
-    return a.vardas < b.vardas;
-}
+// template <string pagal_ka>
+// bool comparison(Studentas &a, Studentas &b) {
+//     return a.pagal_ka < b.pagal_ka;
+// }

@@ -6,6 +6,7 @@
 #include <fstream>
 #include <sstream>
 #include <chrono>
+#include <list>
 
 using namespace std;
 
@@ -41,3 +42,9 @@ void sorting_values(vector<Studentas>& klasiu_vektorius, int pagal_ka);
 void generated_files(int n);
 void lenteles_atvaizdavimas(string tipas, vector<Studentas> student_vector);
 int ivadas();
+
+void sorting_values_list(list<Studentas>& klasiu_vektorius, int pagal_ka);
+template<typename F>
+void lentele_list(const list<Studentas>& stud_vector, const string& header, F function);
+void lenteles_atvaizdavimas_list(string tipas, list<Studentas> student_vector);
+void file_nuskaitymas_list(string path, string rezultato_tipas, int rezimas, int pagal_ka_rusuoti);
