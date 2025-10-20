@@ -1,4 +1,4 @@
-# Spartos analizė
+# Spartos analizė (v0.2)
 
 ## Sugeneruojami atsitiktiniai file'ai
 - Atsitiktinis kiekis namų darbų (gali būti nuo 1 iki 20 namų darbų);
@@ -20,3 +20,17 @@
 | 100,000        | 0.45203 | 0.0583921 | 0.252658 |
 | 1,000,000      | 4.29845 | 0.653084 | 2.69596 |
 | 10,000,000     | 55.1097 | 9.46333 | 27.0316 |
+
+# Spartos analizė (v0.3)
+Pastaba: kadanga padariau kodo patobulinimų, pakartojau spartos analizė su vektoriais su nauju kodu.
+
+*Vector*
+| File'o eilučių skaičius | Duomenų nuskaitymas (s) | Rūšiavimas į dvi kategorijas (s) | Išvedimas į du file'us (s) |
+|----------------|----------------|----------------|----------------|
+| 1,000          | 0.0143587 | 0.000720792 | 0.00589383 | 
+| 10,000         | 0.114136 | 0.00434504 | 0.0311602 | 
+| 100,000        | 0.444041 | 0.0348334 | 0.214821 |
+| 1,000,000      | 4.40139 | 0.346727 | 2.02043 |
+| 10,000,000     | 55.369 | 5.34117 | 19.8979 |
+
+
