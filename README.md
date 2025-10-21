@@ -24,6 +24,13 @@
 # Spartos analizė (v0.3)
 Pastaba: kadanga padariau kodo patobulinimų, pakartojau spartos analizė su vektoriais su nauju kodu.
 
+Testavimo sistemos parametrai:
+- CPU: Apple M2, 8 branduolių (4 našumo + 4 efektyvumo), 3.49 GHz
+- RAM: 8 GB unified atmintis
+- Saugykla: 256 GB SSD
+- OS: macOS Ventura 13.x
+
+
 *Vector*
 | File'o eilučių skaičius | Duomenų nuskaitymas (s) | Rūšiavimas į dvi kategorijas (s) | Išvedimas į du file'us (s) |
 |----------------|----------------|----------------|----------------|
