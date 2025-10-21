@@ -20,6 +20,10 @@ int main(){
     int number;
     int pagal_ka_rusuoti;
 
+    cout<<"-------PASTABA-------"<<endl;
+    cout<<"dirbate list rezime"<<endl;
+    cout<<"---------------------"<<endl;
+
     rezimas = ivadas();
 
     if(rezimas == 4){
@@ -56,16 +60,15 @@ int main(){
         if(rezimas==1){
             cout<<"Iveskite studenta: "<<j+1<<"/"<<studentu_kiekis<<endl;
             Grupe.push_back(rankinis_ivedimas(rezultato_tipas)); //redundant tas tipas
-            cout << "Objekto adresas atmintyje: " << &Grupe.back() << endl;
-            lenteles_atvaizdavimas_list(rezultato_tipas, Grupe);
         }
         else if (rezimas == 2){
             cout<<"Iveskite studenta: "<<j+1<<"/"<<studentu_kiekis<<endl;
             Grupe.push_back(atisitiktiniai_skaiciai(rezultato_tipas)); //redundant tas tipas
-            cout << "Objekto adresas atmintyje: " << &Grupe.back() << endl;
-            lenteles_atvaizdavimas_list(rezultato_tipas, Grupe);
         }
+        cout << "Objekto adresas atmintyje: " << &Grupe.back() << endl;
     }
+
+    lenteles_atvaizdavimas_list(rezultato_tipas, Grupe);
     if(rezimas == 3 || rezimas == 5){
         if(rezimas==5){
             cout << "Pagal ka noretumete rusiuoti duomenis?"<<endl;

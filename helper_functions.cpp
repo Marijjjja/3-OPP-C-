@@ -38,8 +38,3 @@ void sorting_values(vector<Studentas>& klasiu_vektorius, int pagal_ka){
         return false;
     });
 }
-
-// template <string pagal_ka>
-// bool comparison(Studentas &a, Studentas &b) {
-//     return a.pagal_ka < b.pagal_ka;
-// }

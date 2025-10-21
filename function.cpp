@@ -98,7 +98,7 @@ void file_nuskaitymas(string path, string rezultato_tipas, int rezimas, int paga
         Studentas Laik;
         double sum=0;
 
-        if (lineNum % 10000 == 0) {
+        if (lineNum % 10000 == 0 && lineNum!=0) {
             cout << "Nuskaitytų eilučių skaičius: "<< lineNum << endl;
         }
 
@@ -224,22 +224,7 @@ void generated_files(int n){
         output_file.close();
     }
 
-
-
-// for (int grade: Laik.namu_darbu_balas) {
-//     sum += grade;
-// }
-
-// if(rezultato_tipas=="vidurkis" || rezultato_tipas=="abu"){  
-//     if(Laik.namu_darbu_balas.size()!=0){  
-//         Laik.rez_avg= Laik.egzas*0.6 + double(sum)/double(Laik.namu_darbu_balas.size()) *0.4;
-//     } else {
-//         cout << "Nebuvo ivesta namu darbu!" << endl;
-//     }
-// }
-// if(rezultato_tipas=="mediana" || rezultato_tipas=="abu"){
-//     Laik.rez_median= Laik.egzas*0.6 + median_calculation(Laik.namu_darbu_balas) *0.4;
-// }
+//list funkcijos
 
 void file_nuskaitymas_list(string path, string rezultato_tipas, int rezimas, int pagal_ka_rusuoti){
     ifstream inFile;
@@ -249,7 +234,6 @@ void file_nuskaitymas_list(string path, string rezultato_tipas, int rezimas, int
     string line;
     string token;
     list<Studentas> students;
-    // Kategorizacija sukagorizuoti_studentai;
     int nameIdx=-1, surnameIdx=-1, examIdx=-1;
     vector<int> homeworkIdx;
     long lineNum = 0;
@@ -288,7 +272,7 @@ void file_nuskaitymas_list(string path, string rezultato_tipas, int rezimas, int
         Studentas Laik;
         double sum=0;
 
-        if (lineNum % 10000 == 0) {
+        if (lineNum % 10000 == 0 && lineNum!=0) {
             cout << "Nuskaitytų eilučių skaičius: "<< lineNum << endl;
         }
 

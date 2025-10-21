@@ -5,6 +5,7 @@
 #include <random>
 #include <fstream>
 #include <sstream>
+#include <list>
 #include "header.h"
 
 using namespace std;
@@ -54,14 +55,15 @@ int main(){
         if(rezimas==1){
             cout<<"Iveskite studenta: "<<j+1<<"/"<<studentu_kiekis<<endl;
             Grupe.push_back(rankinis_ivedimas(rezultato_tipas)); //redundant tas tipas
-            lenteles_atvaizdavimas(rezultato_tipas, Grupe);
         }
         else if (rezimas == 2){
             cout<<"Iveskite studenta: "<<j+1<<"/"<<studentu_kiekis<<endl;
             Grupe.push_back(atisitiktiniai_skaiciai(rezultato_tipas)); //redundant tas tipas
-            lenteles_atvaizdavimas(rezultato_tipas, Grupe);
         }
+        cout << "Objekto adresas atmintyje: " << &Grupe.back() << endl;
     }
+    lenteles_atvaizdavimas(rezultato_tipas, Grupe);
+    
     if(rezimas == 3 || rezimas == 5){
         if(rezimas==5){
             cout << "Pagal ka noretumete rusiuoti duomenis?"<<endl;
@@ -75,8 +77,5 @@ int main(){
         }
         file_nuskaitymas(path, rezultato_tipas, rezimas, pagal_ka_rusuoti);
     }
-    
-    // sorting_values(Grupe);
-    lenteles_atvaizdavimas(rezultato_tipas, Grupe);
 
 }
