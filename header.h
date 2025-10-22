@@ -18,10 +18,6 @@ struct Studentas{
     double galutinis_balas = 0;
     };
 
-// struct Kategorizacija{
-//     vector<Studentas> islaike;
-//     vector<Studentas> neislaike;
-// };
 
 template<typename F>
 void lentele(const vector<Studentas>& vestud_vectorctor, const string& header, F function);
@@ -43,8 +39,12 @@ void generated_files(int n);
 void lenteles_atvaizdavimas(string tipas, vector<Studentas> student_vector);
 int ivadas();
 
+//list funckijos
 void sorting_values_list(list<Studentas>& klasiu_vektorius, int pagal_ka);
 template<typename F>
 void lentele_list(const list<Studentas>& stud_vector, const string& header, F function);
 void lenteles_atvaizdavimas_list(string tipas, list<Studentas> student_vector);
 void file_nuskaitymas_list(string path, string rezultato_tipas, int rezimas, int pagal_ka_rusuoti);
+void lenteles_atvaizdavimas_list_file(string tipas, const list<Studentas>& student_vector);
+template<typename F>
+void lentele_list_file(const list<Studentas>& stud_vector, const string& header, F function, std::ostream& out);

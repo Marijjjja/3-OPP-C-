@@ -10,12 +10,14 @@ int ivadas(){
     cout << " " << endl;
 
     cout << "Pasirinkite rezima: " << endl;
-    cout<<"1:   viska suvesti rankiniu budu"<<endl;
-    cout<<"2:   vardas ir pavarde - rankiniu budu; pazymiai - atsitiktiniai"<<endl;
-    cout<<"3:   nuskaityti duomenis is file'o"<< endl;
-    cout<<"--- --- v.02 versijos dalys --- ---"<< endl;
-    cout<<"4:   sugeneruoti atsitiktinius duomenis"<< endl;
-    cout<<"5:   file'o rusiavimas i du file'us"<< endl;
+    cout << "1:   Įvesti viską rankiniu būdu" << endl;
+    cout << "2:   Vardas/pavardė ranka, pažymiai - atsitiktiniai" << endl;
+    cout << "3:   Nuskaityti duomenis iš failo" << endl;
+    cout << "--- --- --- v0.2 funkcijos --- --- ---" << endl;
+    cout << "4:   Generuoti atsitiktinius duomenis" << endl;
+    cout << "5:   Rūšiuoti į du failus" << endl;
+    cout<<endl;
+    cout<< " --- --- --- --- --- --- --- --- --- ---  " << endl;
 
     while (true) {
         if (cin >> rezimas && rezimas >= 1 && rezimas <= 5) {
@@ -54,5 +56,77 @@ void lentele(const vector<Studentas>& stud_vector, const string& header, F funct
         double namu_darbu_dalis = function(i);
         double galutinis_balas = i.egzas*0.6 + namu_darbu_dalis *0.4;
         cout << left << setw(10) << i.vardas << setw(10) << i.pav << setw(10) << galutinis_balas<< endl;
+    }
+}
+
+void lenteles_atvaizdavimas_list_file(string tipas, const list<Studentas>& student_vector) {
+    std::ofstream output_file("rezultatas.txt");
+    if (!output_file.is_open()) {
+        cerr << "Klaida: nepavyko sukurti 'rezultatas.txt' failo!" << endl;
+        return;
+    }
+
+    if (tipas == "vidurkis") {
+        lentele_list_file(student_vector, "Vidurkis", mean_student, output_file);
+    }
+    else if (tipas == "mediana") {
+        lentele_list_file(student_vector, "Mediana", median_student, output_file);
+    }
+    else {
+        output_file << left << setw(18) << "Vardas"
+                    << setw(18) << "Pavardė"
+                    << setw(18) << "Rezultatas (vidurkis/mediana)" << endl << endl;
+
+        for (auto& i : student_vector) {
+            output_file << left << setw(18) << i.vardas
+                        << setw(18) << i.pav
+                        << mean_student(i) << "/" << median_student(i) << endl;
+        }
+    }
+
+    output_file.close();
+    cout << "Rezultatai įrašyti į 'rezultatas.txt'!" << endl;
+}
+
+void lenteles_atvaizdavimas_list(string tipas, list<Studentas> student_vector){
+    if(tipas=="vidurkis"){
+        lentele_list(student_vector, tipas, mean_student);
+    }
+    else if(tipas=="mediana"){
+        lentele_list(student_vector, tipas, median_student);
+    }
+    else{
+        cout << left << setw(18) << "Vardas" << setw(18) << "Pavarde" << setw(18) << "Rezultatas (vidurkis/mediana)"<<endl;
+        cout << endl;
+        for(auto i: student_vector) {
+             cout << left<< setw(18) << i.vardas << setw(18) << i.pav <<mean_student(i)<<"/"<<median_student(i)<<setw(18)<< endl;
+            }
+    }
+}
+
+template<typename F>
+void lentele_list_file(const list<Studentas>& stud_vector, const string& header, F function, std::ostream& out) {
+    out << left << setw(18) << "Vardas"
+        << setw(18) << "Pavardė"
+        << setw(25) << header << endl << endl;
+
+    for (auto& i : stud_vector) {
+        double namu_darbu_dalis = function(i);
+        double galutinis_balas = i.egzas * 0.6 + namu_darbu_dalis * 0.4;
+        out << left << setw(18) << i.vardas
+            << setw(18) << i.pav
+            << setw(18) << galutinis_balas << endl;
+    }
+}
+
+
+template<typename F>
+void lentele_list(const list<Studentas>& stud_vector, const string& header, F function) {
+    cout << left << setw(18) << "Vardas" << setw(18) << "Pavardė" << setw(18) << header << endl << endl;
+
+    for (auto& i : stud_vector){
+        double namu_darbu_dalis = function(i);
+        double galutinis_balas = i.egzas*0.6 + namu_darbu_dalis *0.4;
+        cout << left << setw(18) << i.vardas << setw(18) << i.pav << setw(18) << galutinis_balas<< endl;
     }
 }

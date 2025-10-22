@@ -343,49 +343,18 @@ void file_nuskaitymas_list(string path, string rezultato_tipas, int rezimas, int
         std::cout << "Surasyti i fileus uztruko: "<< diff2.count() << " s\n";
 
         }
-   
     else {
-        output_file.open("rezultatas.txt", ios::out);
-        if (output_file.is_open()){
-            lenteles_atvaizdavimas_list(rezultato_tipas, students);
-            output_file.close();
-            cout<<"Rezultatai nuskaityti į rezultatai.txt file'ą!"<< endl;
-                }
-        }
+        lenteles_atvaizdavimas_list_file(rezultato_tipas, students);
     }
+}   
 
-void sorting_values_list(list<Studentas>& klasiu_vektorius, int pagal_ka) {
+void sorting_values_list(list<Studentas>& klasiu_vektorius, int pagal_ka){
     klasiu_vektorius.sort([&](const Studentas &a, const Studentas &b) {
         if (pagal_ka == 1) return a.vardas < b.vardas;
         if (pagal_ka == 2) return a.pav < b.pav;
         if (pagal_ka == 3) return a.galutinis_balas < b.galutinis_balas;
         return false;
-    });
+        }
+    );
 }
 
-void lenteles_atvaizdavimas_list(string tipas, list<Studentas> student_vector){
-    if(tipas=="vidurkis"){
-        lentele_list(student_vector, tipas, mean_student);
-    }
-    else if(tipas=="mediana"){
-        lentele_list(student_vector, tipas, median_student);
-    }
-    else{
-        cout << left << setw(10) << "Vardas" << setw(10) << "Pavarde" << setw(10) << "Rezultatas (vidurkis/mediana)"<<endl;
-        cout << endl;
-        for(auto i: student_vector) {
-             cout << left<< setw(10) << i.vardas << setw(10) << i.pav <<mean_student(i)<<"/"<<median_student(i)<<setw(10)<< endl;
-            }
-    }
-}
-
-template<typename F>
-void lentele_list(const list<Studentas>& stud_vector, const string& header, F function) {
-    cout << left << setw(10) << "Vardas" << setw(10) << "Pavardė" << setw(25) << header << endl << endl;
-
-    for (auto& i : stud_vector){
-        double namu_darbu_dalis = function(i);
-        double galutinis_balas = i.egzas*0.6 + namu_darbu_dalis *0.4;
-        cout << left << setw(10) << i.vardas << setw(10) << i.pav << setw(10) << galutinis_balas<< endl;
-    }
-}
