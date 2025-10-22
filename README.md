@@ -49,4 +49,12 @@ Testavimo sistemos parametrai:
 | 1,000,000      | 4.66112 | 0.648072 | 1.98218 |
 | 10,000,000     | 57.8563 | 14.9071 | 36.4897 |
 
+Taip pat pateikiamas pavyzdys kaip buvo nurodomas objekto saugojimas atmintyje:
+(Nuotraukoje pateikta vector konteinerio naudojimo atveju)
+
+<img width="385" height="175" alt="image" src="https://github.com/user-attachments/assets/4f5175d4-9772-473a-9937-b653da5c0751" />
+
+
+
+
 
