@@ -34,10 +34,13 @@ double median_student(const Studentas& s);
 
 void file_nuskaitymas(string path, string rezultato_tipas, int rezimas, int pagal_ka_rusuoti);
 void sorting_values(vector<Studentas>& klasiu_vektorius, int pagal_ka);
-// bool comparison(Studentas &a, Studentas &b);
 void generated_files(int n);
 void lenteles_atvaizdavimas(string tipas, vector<Studentas> student_vector);
 int ivadas();
+
+void lenteles_atvaizdavimas_file(string tipas, const vector<Studentas>& student_vector);
+template<typename F>
+void lentele_file(const vector<Studentas>& stud_vector, const string& header, F function, std::ostream& out); 
 
 //list funckijos
 void sorting_values_list(list<Studentas>& klasiu_vektorius, int pagal_ka);

@@ -175,12 +175,7 @@ void file_nuskaitymas(string path, string rezultato_tipas, int rezimas, int paga
         }
    
     else {
-        output_file.open("rezultatas.txt", ios::out);
-        if (output_file.is_open()){
-            lenteles_atvaizdavimas(rezultato_tipas, students);
-            output_file.close();
-            cout<<"Rezultatai nuskaityti į rezultatai.txt file'ą!"<< endl;
-                }
+        lenteles_atvaizdavimas_file(rezultato_tipas, students);
         }
     }
 

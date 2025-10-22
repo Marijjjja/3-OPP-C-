@@ -59,6 +59,52 @@ void lentele(const vector<Studentas>& stud_vector, const string& header, F funct
     }
 }
 
+void lenteles_atvaizdavimas_file(string tipas, const vector<Studentas>& student_vector) {
+    std::ofstream output_file("rezultatas.txt");
+    if (!output_file.is_open()) {
+        cerr << "Klaida: nepavyko sukurti 'rezultatas.txt' failo!" << endl;
+        return;
+    }
+
+    if (tipas == "vidurkis") {
+        lentele_file(student_vector, "Vidurkis", mean_student, output_file);
+    }
+    else if (tipas == "mediana") {
+        lentele_file(student_vector, "Mediana", median_student, output_file);
+    }
+    else {
+        output_file << left << setw(18) << "Vardas"
+                    << setw(18) << "Pavardė"
+                    << setw(18) << "Rezultatas (vidurkis/mediana)" << endl << endl;
+
+        for (auto& i : student_vector) {
+            output_file << left << setw(18) << i.vardas
+                        << setw(18) << i.pav
+                        << mean_student(i) << "/" << median_student(i) << endl;
+        }
+    }
+
+    output_file.close();
+    cout << "Rezultatai įrašyti į 'rezultatas.txt'!" << endl;
+}
+
+template<typename F>
+void lentele_file(const vector<Studentas>& stud_vector, const string& header, F function, std::ostream& out) {
+    out << left << setw(18) << "Vardas"
+        << setw(18) << "Pavardė"
+        << setw(25) << header << endl << endl;
+
+    for (auto& i : stud_vector) {
+        double namu_darbu_dalis = function(i);
+        double galutinis_balas = i.egzas * 0.6 + namu_darbu_dalis * 0.4;
+        out << left << setw(18) << i.vardas
+            << setw(18) << i.pav
+            << setw(18) << galutinis_balas << endl;
+    }
+}
+
+//list funkcijos
+
 void lenteles_atvaizdavimas_list_file(string tipas, const list<Studentas>& student_vector) {
     std::ofstream output_file("rezultatas.txt");
     if (!output_file.is_open()) {
