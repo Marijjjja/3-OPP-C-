@@ -63,14 +63,13 @@ int main(){
         cout << "Objekto adresas atmintyje: " << &Grupe.back() << endl;
     }
     lenteles_atvaizdavimas(rezultato_tipas, Grupe);
-    
+
     if(rezimas == 3 || rezimas == 5){
         if(rezimas==5){
             cout << "Pagal ka noretumete rusiuoti duomenis?"<<endl;
             cout << "1   pagal varda"<< endl;
             cout << "2   pagal pavarde"<< endl;
             cout << "3   pagal galutini pazymi"<< endl;
-            cout << flush; 
             cin>>pagal_ka_rusuoti; 
         } else {
             pagal_ka_rusuoti = 0;
