@@ -19,6 +19,7 @@ int main(){
     string path;
     int number;
     int pagal_ka_rusuoti;
+    int strategija;
 
     cout<<"-------PASTABA-------"<<endl;
     cout<<"dirbate list rezime"<<endl;
@@ -75,12 +76,20 @@ int main(){
             cout << "1   pagal varda"<< endl;
             cout << "2   pagal pavarde"<< endl;
             cout << "3   pagal galutini pazymi"<< endl;
-            cout << flush; 
             cin>>pagal_ka_rusuoti; 
+            cout << endl;
+            cout << "v1.0 konteineriu strategijos:"<<endl;
+            cout << "0   originalus metodas"<< endl;
+            cout << "1   du nauji to paties tipo konteineriai"<< endl;
+            cout << "2   panaudojant tik vieną naują konteinerį: vargšiukai"<< endl;
+            cout << "3   panaudojant efektyvius konteinerius"<< endl;
+            cin>> strategija;
+
         } else {
             pagal_ka_rusuoti = 0;
+            strategija = 0;
         }
-        file_nuskaitymas_list(path, rezultato_tipas, rezimas, pagal_ka_rusuoti);
+        file_nuskaitymas_list(path, rezultato_tipas, rezimas, pagal_ka_rusuoti, strategija);
     }
 
 }

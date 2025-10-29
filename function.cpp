@@ -51,7 +51,7 @@ Studentas atisitiktiniai_skaiciai(string tipas){
     return Laik; 
 }
 
-void file_nuskaitymas(string path, string rezultato_tipas, int rezimas, int pagal_ka_rusuoti){
+void file_nuskaitymas(string path, string rezultato_tipas, int rezimas, int pagal_ka_rusuoti, int strategija){
     ifstream inFile;
     fstream output_file;
     vector<string> header;
@@ -127,9 +127,6 @@ void file_nuskaitymas(string path, string rezultato_tipas, int rezimas, int paga
     std::cout << "Nuskaityti file'ą užtruko: "<< diff.count() << " s\n";
     inFile.close();
 
-    // sorting_values(students, pagal_ka_rusuoti);
-
-    // sukagorizuoti_studentai = studento_kategorizacija(students);
 
     if(rezimas==5){
         ofstream geri("geri_rezultatai.txt");
@@ -157,23 +154,53 @@ void file_nuskaitymas(string path, string rezultato_tipas, int rezimas, int paga
         std::cout << "Surusiuoti užtruko: "<< diff1.count() << " s\n";
 
         auto start2 = std::chrono::high_resolution_clock::now();    // Paleisti
+        if(strategija==0){
+
         for(auto& i : students){
             ofstream& target = (i.galutinis_balas >= 5.0) ? geri : blogi;
 
             target << left << setw(18) << i.vardas
                 << setw(18) << i.pav
-                << setw(18) << i.galutinis_balas
-                << setw(18) << "yay!" << endl; //sita reikia sutvarkyti gale
+                << setw(18) << i.galutinis_balas << endl;
         }
+        }
+
+        if(strategija==1){
+            vector<Studentas> vargsiukas;
+            vector<Studentas> galvocius;
+            
+            for (auto& i : students) {
+                if (i.galutinis_balas >= 5.0)
+                    galvocius.push_back(i);
+                else
+                    vargsiukas.push_back(i);
+            }
+
+            for(auto& i: galvocius){
+                geri << left << setw(18) << i.vardas
+                << setw(18) << i.pav
+                << setw(18) << i.galutinis_balas << endl;
+            }
+
+            for(auto& i: vargsiukas){
+                blogi << left << setw(18) << i.vardas
+                << setw(18) << i.pav
+                << setw(18) << i.galutinis_balas << endl;
+            }
+
+        }
+
+        if(strategija==2){
+            
+        }
+
 
         geri.close();
         blogi.close();
         auto end2 = std::chrono::high_resolution_clock::now();      // Stabdyti
         std::chrono::duration<double> diff2 = end2-start2;            // Skirtumas (s)
         std::cout << "Surasyti i fileus uztruko: "<< diff2.count() << " s\n";
-
-        }
-   
+    }
     else {
         lenteles_atvaizdavimas_file(rezultato_tipas, students);
         }
@@ -221,7 +248,7 @@ void generated_files(int n){
 
 //list funkcijos
 
-void file_nuskaitymas_list(string path, string rezultato_tipas, int rezimas, int pagal_ka_rusuoti){
+void file_nuskaitymas_list(string path, string rezultato_tipas, int rezimas, int pagal_ka_rusuoti, int strategija){
     ifstream inFile;
     fstream output_file;
     vector<string> header;
@@ -322,22 +349,23 @@ void file_nuskaitymas_list(string path, string rezultato_tipas, int rezimas, int
         std::cout << "Surusiuoti užtruko: "<< diff1.count() << " s\n";
 
         auto start2 = std::chrono::high_resolution_clock::now();    // Paleisti
+        
+        if(strategija==0){
+
         for(auto& i : students){
             ofstream& target = (i.galutinis_balas >= 5.0) ? geri : blogi;
 
             target << left << setw(18) << i.vardas
                 << setw(18) << i.pav
-                << setw(18) << i.galutinis_balas
-                << setw(18) << "yay!" << endl; //sita reikia sutvarkyti gale
+                << setw(18) << i.galutinis_balas << endl; //sita reikia sutvarkyti gale
         }
-
+        }
         geri.close();
         blogi.close();
         auto end2 = std::chrono::high_resolution_clock::now();      // Stabdyti
         std::chrono::duration<double> diff2 = end2-start2;            // Skirtumas (s)
         std::cout << "Surasyti i fileus uztruko: "<< diff2.count() << " s\n";
-
-        }
+    }
     else {
         lenteles_atvaizdavimas_list_file(rezultato_tipas, students);
     }
