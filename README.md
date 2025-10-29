@@ -1,25 +1,3 @@
-# Spartos analizė (v0.2)
-
-## Sugeneruojami atsitiktiniai file'ai
-- Atsitiktinis kiekis namų darbų (gali būti nuo 1 iki 20 namų darbų);
-- Vardai ir pavardės šabloninės;
-
-| Eilučių kiekis | Bandymas 1 (s) | Bandymas 2 (s) | Bandymas 3 (s) | Vidurkis (s) |
-|----------------|----------------|----------------|----------------|--------------|
-| 1,000          | 0.0109772 (7 ND)| 0.007392 (1 ND)| 0.0169882 (8 ND)| **0.0114**|
-| 10,000         | 0.0494063 (3 ND)| 0.0635949 (10 ND)| 0.0619037 (10 ND)| **0.0574**|
-| 100,000        | 0.31102 (2 ND)| 0.397292 (5 ND)| 0.0593274 (6 ND)| **0.25577**|
-| 1,000,000      | 2.44655 (1 ND)| 2.92129 (5 ND)| 2.64988 (4 ND)| **2.688**|
-| 10,000,000     | 33.0758 (8 ND)| 21.1361 (1 ND)| 24.8245 (3 ND)| **26.343**|
-
-## Kita spartos analizės dalis
-| File'o eilučių skaičius | Duomenų nuskaitymas (s) | Rūšiavimas į dvi kategorijas (s) | Išvedimas į du file'us (s) |
-|----------------|----------------|----------------|----------------|
-| 1,000          | 0.0178124 | 0.00161804 | 0.00682213 | 
-| 10,000         | 0.126219 | 0.00879004 | 0.0266387 | 
-| 100,000        | 0.45203 | 0.0583921 | 0.252658 |
-| 1,000,000      | 4.29845 | 0.653084 | 2.69596 |
-| 10,000,000     | 55.1097 | 9.46333 | 27.0316 |
 
 # Spartos analizė (v0.3)
 Pastaba: kadanga padariau kodo patobulinimų, pakartojau spartos analizė su vektoriais su nauju kodu.
@@ -29,7 +7,6 @@ Testavimo sistemos parametrai:
 - RAM: 8 GB unified atmintis
 - Saugykla: 256 GB SSD
 - OS: macOS Ventura 13.x
-
 
 *Vector*
 | File'o eilučių skaičius | Duomenų nuskaitymas (s) | Rūšiavimas į dvi kategorijas (s) | Išvedimas į du file'us (s) |
@@ -55,6 +32,29 @@ Taip pat pateikiamas pavyzdys kaip buvo nurodomas objekto saugojimas atmintyje:
 <img width="385" height="175" alt="image" src="https://github.com/user-attachments/assets/4f5175d4-9772-473a-9937-b653da5c0751" />
 
 
+
+# Spartos analizė (v0.2)
+
+## Sugeneruojami atsitiktiniai file'ai
+- Atsitiktinis kiekis namų darbų (gali būti nuo 1 iki 20 namų darbų);
+- Vardai ir pavardės šabloninės;
+
+| Eilučių kiekis | Bandymas 1 (s) | Bandymas 2 (s) | Bandymas 3 (s) | Vidurkis (s) |
+|----------------|----------------|----------------|----------------|--------------|
+| 1,000          | 0.0109772 (7 ND)| 0.007392 (1 ND)| 0.0169882 (8 ND)| **0.0114**|
+| 10,000         | 0.0494063 (3 ND)| 0.0635949 (10 ND)| 0.0619037 (10 ND)| **0.0574**|
+| 100,000        | 0.31102 (2 ND)| 0.397292 (5 ND)| 0.0593274 (6 ND)| **0.25577**|
+| 1,000,000      | 2.44655 (1 ND)| 2.92129 (5 ND)| 2.64988 (4 ND)| **2.688**|
+| 10,000,000     | 33.0758 (8 ND)| 21.1361 (1 ND)| 24.8245 (3 ND)| **26.343**|
+
+## Kita spartos analizės dalis
+| File'o eilučių skaičius | Duomenų nuskaitymas (s) | Rūšiavimas į dvi kategorijas (s) | Išvedimas į du file'us (s) |
+|----------------|----------------|----------------|----------------|
+| 1,000          | 0.0178124 | 0.00161804 | 0.00682213 | 
+| 10,000         | 0.126219 | 0.00879004 | 0.0266387 | 
+| 100,000        | 0.45203 | 0.0583921 | 0.252658 |
+| 1,000,000      | 4.29845 | 0.653084 | 2.69596 |
+| 10,000,000     | 55.1097 | 9.46333 | 27.0316 |
 
 
 
