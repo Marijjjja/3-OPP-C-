@@ -1,3 +1,13 @@
+# Spartos analizė (v1.0)
+## Strategijų spartos patikrinimas: Duomenų rūšiavimas į dvi kategorijas
+
+| File'o eilučių skaičius | Mano strategija | Strategija 1 | Strategija 2 | Strategija 3|
+|----------------|----------------|----------------|----------------| ----------------|
+| 1,000          | 0.000720792 |  |  | |
+| 10,000         | 0.00434504 |  |  | |
+| 100,000        | 0.0348334 |  |  | |
+| 1,000,000      | 0.346727 |  |  | |
+| 10,000,000     | 5.34117 |  |  | |
 
 # Spartos analizė (v0.3)
 Pastaba: kadanga padariau kodo patobulinimų, pakartojau spartos analizė su vektoriais su nauju kodu.
