@@ -191,7 +191,29 @@ void file_nuskaitymas(string path, string rezultato_tipas, int rezimas, int paga
         }
 
         if(strategija==2){
-            
+            vector<Studentas> vargsiukas;
+
+            for (auto it = students.begin(); it != students.end(); ) {
+                if (it->galutinis_balas < 5.0) {
+                    vargsiukas.push_back(*it);
+                    it = students.erase(it); 
+                } else {
+                    ++it;
+                }
+            }
+
+            for(auto& i: vargsiukas){
+                blogi << left << setw(18) << i.vardas
+                << setw(18) << i.pav
+                << setw(18) << i.galutinis_balas << endl;
+            }
+
+            for(auto& i: students){
+                geri << left << setw(18) << i.vardas
+                << setw(18) << i.pav
+                << setw(18) << i.galutinis_balas << endl;
+            }
+
         }
 
 
