@@ -90,7 +90,7 @@ void file_nuskaitymas(string path, string rezultato_tipas, int rezimas, int paga
     }
     
     //duomenu nuskanavimas is txt file'o ir pridejimas prie vektoriaus
-    auto start = std::chrono::high_resolution_clock::now();    // Paleisti
+    // auto start = std::chrono::high_resolution_clock::now();    // Paleisti
     while (getline(inFile, line)) {
         stringstream ss(line);
         string token;
@@ -122,9 +122,9 @@ void file_nuskaitymas(string path, string rezultato_tipas, int rezimas, int paga
         students.push_back(Laik);
         lineNum += 1;
     }
-    auto end = std::chrono::high_resolution_clock::now();      // Stabdyti
-    std::chrono::duration<double> diff = end-start;            // Skirtumas (s)
-    std::cout << "Nuskaityti file'ą užtruko: "<< diff.count() << " s\n";
+    // auto end = std::chrono::high_resolution_clock::now();      // Stabdyti
+    // std::chrono::duration<double> diff = end-start;            // Skirtumas (s)
+    // std::cout << "Nuskaityti file'ą užtruko: "<< diff.count() << " s\n";
     inFile.close();
 
 
@@ -147,11 +147,11 @@ void file_nuskaitymas(string path, string rezultato_tipas, int rezimas, int paga
         for (auto& i : students) {
             i.galutinis_balas = i.egzas*0.6 + calc(i.namu_darbu_balas)*0.4;
         }
-        auto start1 = std::chrono::high_resolution_clock::now();    // Paleisti
+        // auto start1 = std::chrono::high_resolution_clock::now();    // Paleisti
         sorting_values(students, pagal_ka_rusuoti);
-        auto end1 = std::chrono::high_resolution_clock::now();      // Stabdyti
-        std::chrono::duration<double> diff1 = end1-start1;            // Skirtumas (s)
-        std::cout << "Surusiuoti užtruko: "<< diff1.count() << " s\n";
+        // auto end1 = std::chrono::high_resolution_clock::now();      // Stabdyti
+        // std::chrono::duration<double> diff1 = end1-start1;            // Skirtumas (s)
+        // std::cout << "Surusiuoti užtruko: "<< diff1.count() << " s\n";
 
         auto start2 = std::chrono::high_resolution_clock::now();    // Paleisti
         if(strategija==0){
@@ -193,14 +193,24 @@ void file_nuskaitymas(string path, string rezultato_tipas, int rezimas, int paga
         if(strategija==2){
             vector<Studentas> vargsiukas;
 
-            for (auto it = students.begin(); it != students.end(); ) {
-                if (it->galutinis_balas < 5.0) {
-                    vargsiukas.push_back(*it);
-                    it = students.erase(it); 
-                } else {
-                    ++it;
-                }
-            }
+            // for (auto it = students.begin(); it != students.end(); ) {
+            //     if (it->galutinis_balas < 5.0) {
+            //         vargsiukas.push_back(*it);
+            //         it = students.erase(it); 
+            //     } else {
+            //         ++it;
+            //     }
+            // }
+
+            copy_if(students.begin(), students.end(),back_inserter(vargsiukas),
+             [](const Studentas& s) { return s.galutinis_balas < 5.0; });
+
+            students.erase(remove_if(students.begin(), students.end(),
+                            [](const Studentas& s) { return s.galutinis_balas < 5.0; }), students.end());
+
+            auto end2 = std::chrono::high_resolution_clock::now();      // Stabdyti
+            std::chrono::duration<double> diff2 = end2-start2;            // Skirtumas (s)
+            std::cout << "Surasyti i fileus uztruko: "<< diff2.count() << " s\n";
 
             for(auto& i: vargsiukas){
                 blogi << left << setw(18) << i.vardas
@@ -215,13 +225,33 @@ void file_nuskaitymas(string path, string rezultato_tipas, int rezimas, int paga
             }
 
         }
+        if (strategija==3){
+            string metodas;
+            cout<< endl;
+            cout << "Pasirinkite metoda: "<< endl;
+            cout << "find" << endl;
+            cout << "find_if" << endl;
+            cout << "search" << endl;
+            cout << "search" << endl;
+            cout << "copy" << endl;
+            cout << "remove" << endl;
+            cout << "remove_if" << endl;
+            cout << "remove_copy" << endl;
+            cout << "remove_copy_if" << endl;
+            cout << "transform" << endl;
+            cout << "partition" << endl;
+            cout << "stable_partition" << endl;
+            cout<< endl;
+            cin >> metodas;
 
+            if(metodas == "find"){
+                cout << "laikina" << endl;
+            }
+        }
 
         geri.close();
         blogi.close();
-        auto end2 = std::chrono::high_resolution_clock::now();      // Stabdyti
-        std::chrono::duration<double> diff2 = end2-start2;            // Skirtumas (s)
-        std::cout << "Surasyti i fileus uztruko: "<< diff2.count() << " s\n";
+
     }
     else {
         lenteles_atvaizdavimas_file(rezultato_tipas, students);
@@ -308,7 +338,6 @@ void file_nuskaitymas_list(string path, string rezultato_tipas, int rezimas, int
     }
     
     //duomenu nuskanavimas is txt file'o ir pridejimas prie vektoriaus
-    auto start = std::chrono::high_resolution_clock::now();    // Paleisti
     while (getline(inFile, line)) {
         stringstream ss(line);
         string token;
@@ -340,9 +369,6 @@ void file_nuskaitymas_list(string path, string rezultato_tipas, int rezimas, int
         students.push_back(Laik);
         lineNum += 1;
     }
-    auto end = std::chrono::high_resolution_clock::now();      // Stabdyti
-    std::chrono::duration<double> diff = end-start;            // Skirtumas (s)
-    std::cout << "Nuskaityti file'ą užtruko: "<< diff.count() << " s\n";
     inFile.close();
 
     if(rezimas==5){
@@ -364,11 +390,8 @@ void file_nuskaitymas_list(string path, string rezultato_tipas, int rezimas, int
         for (auto& i : students) {
             i.galutinis_balas = i.egzas*0.6 + calc(i.namu_darbu_balas)*0.4;
         }
-        auto start1 = std::chrono::high_resolution_clock::now();    // Paleisti
+
         sorting_values_list(students, pagal_ka_rusuoti);
-        auto end1 = std::chrono::high_resolution_clock::now();      // Stabdyti
-        std::chrono::duration<double> diff1 = end1-start1;            // Skirtumas (s)
-        std::cout << "Surusiuoti užtruko: "<< diff1.count() << " s\n";
 
         auto start2 = std::chrono::high_resolution_clock::now();    // Paleisti
         
@@ -380,13 +403,66 @@ void file_nuskaitymas_list(string path, string rezultato_tipas, int rezimas, int
             target << left << setw(18) << i.vardas
                 << setw(18) << i.pav
                 << setw(18) << i.galutinis_balas << endl; //sita reikia sutvarkyti gale
+                }
         }
+        if(strategija==1){
+            list<Studentas> vargsiukas;
+            list<Studentas> galvocius;
+            
+            for (auto& i : students) {
+                if (i.galutinis_balas >= 5.0)
+                    galvocius.push_back(i);
+                else
+                    vargsiukas.push_back(i);
+            }
+
+            for(auto& i: galvocius){
+                geri << left << setw(18) << i.vardas
+                << setw(18) << i.pav
+                << setw(18) << i.galutinis_balas << endl;
+            }
+
+            for(auto& i: vargsiukas){
+                blogi << left << setw(18) << i.vardas
+                << setw(18) << i.pav
+                << setw(18) << i.galutinis_balas << endl;
+            }
+            
+            auto end2 = std::chrono::high_resolution_clock::now();      // Stabdyti
+            std::chrono::duration<double> diff2 = end2-start2;            // Skirtumas (s)
+            std::cout << "Surasyti i fileus uztruko: "<< diff2.count() << " s\n";
         }
+
+        if(strategija==2){
+            list<Studentas> vargsiukas;
+
+            copy_if(students.begin(), students.end(),back_inserter(vargsiukas),
+             [](const Studentas& s) { return s.galutinis_balas < 5.0; });
+
+            students.erase(remove_if(students.begin(), students.end(),
+                            [](const Studentas& s) { return s.galutinis_balas < 5.0; }), students.end());
+            
+            auto end2 = std::chrono::high_resolution_clock::now();      // Stabdyti
+            std::chrono::duration<double> diff2 = end2-start2;            // Skirtumas (s)
+            std::cout << "Surasyti i fileus uztruko: "<< diff2.count() << " s\n";
+
+            for(auto& i: vargsiukas){
+                blogi << left << setw(18) << i.vardas
+                << setw(18) << i.pav
+                << setw(18) << i.galutinis_balas << endl;
+            }
+
+            for(auto& i: students){
+                geri << left << setw(18) << i.vardas
+                << setw(18) << i.pav
+                << setw(18) << i.galutinis_balas << endl;
+            }
+
+        }
+
         geri.close();
         blogi.close();
-        auto end2 = std::chrono::high_resolution_clock::now();      // Stabdyti
-        std::chrono::duration<double> diff2 = end2-start2;            // Skirtumas (s)
-        std::cout << "Surasyti i fileus uztruko: "<< diff2.count() << " s\n";
+
     }
     else {
         lenteles_atvaizdavimas_list_file(rezultato_tipas, students);
