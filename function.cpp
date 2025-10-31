@@ -193,15 +193,6 @@ void file_nuskaitymas(string path, string rezultato_tipas, int rezimas, int paga
         if(strategija==2){
             vector<Studentas> vargsiukas;
 
-            // for (auto it = students.begin(); it != students.end(); ) {
-            //     if (it->galutinis_balas < 5.0) {
-            //         vargsiukas.push_back(*it);
-            //         it = students.erase(it); 
-            //     } else {
-            //         ++it;
-            //     }
-            // }
-
             copy_if(students.begin(), students.end(),back_inserter(vargsiukas),
              [](const Studentas& s) { return s.galutinis_balas < 5.0; });
 
@@ -229,23 +220,35 @@ void file_nuskaitymas(string path, string rezultato_tipas, int rezimas, int paga
             string metodas;
             cout<< endl;
             cout << "Pasirinkite metoda: "<< endl;
-            cout << "find" << endl;
             cout << "find_if" << endl;
-            cout << "search" << endl;
-            cout << "search" << endl;
-            cout << "copy" << endl;
-            cout << "remove" << endl;
-            cout << "remove_if" << endl;
-            cout << "remove_copy" << endl;
-            cout << "remove_copy_if" << endl;
-            cout << "transform" << endl;
-            cout << "partition" << endl;
-            cout << "stable_partition" << endl;
+            cout << "" << endl;
             cout<< endl;
             cin >> metodas;
 
-            if(metodas == "find"){
-                cout << "laikina" << endl;
+            if(metodas == "find_if"){
+                vector<Studentas> vargsiukai;
+
+                auto it = find_if(students.begin(), students.end(),
+                [](const Studentas& s) { return s.galutinis_balas == 5.0; });
+                cout << distance(students.begin(), it);
+
+                if (it != students.end()){
+                    vector<Studentas> vargsiukai(students.begin(),it);
+                    students.erase(students.begin(), it);
+                }
+                
+                for(auto& i: vargsiukai){
+                    blogi << left << setw(18) << i.vardas
+                    << setw(18) << i.pav
+                    << setw(18) << i.galutinis_balas << endl;
+                }
+
+                for(auto& i: students){
+                    geri << left << setw(18) << i.vardas
+                    << setw(18) << i.pav
+                    << setw(18) << i.galutinis_balas << endl;
+                }
+
             }
         }
 
@@ -427,7 +430,7 @@ void file_nuskaitymas_list(string path, string rezultato_tipas, int rezimas, int
                 << setw(18) << i.pav
                 << setw(18) << i.galutinis_balas << endl;
             }
-            
+
             auto end2 = std::chrono::high_resolution_clock::now();      // Stabdyti
             std::chrono::duration<double> diff2 = end2-start2;            // Skirtumas (s)
             std::cout << "Surasyti i fileus uztruko: "<< diff2.count() << " s\n";
