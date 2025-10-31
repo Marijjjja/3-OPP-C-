@@ -32,10 +32,14 @@ int main(){
     }
 
     cout << endl;
-    cout<<"Iveskite, kokiu formatu norite, kad butu pateikti rezultatai:"<<endl;
-    cout<<"vidurkis:  rezultatu vidurkis"<<endl;
-    cout<<"mediana :  rezultatu mediana"<<endl;
-    cout<<"abu     :  rezultatu vidurkis ir mediana"<<endl;
+    cout << "════════════════════════════════════════════════════" << endl;
+    cout<<"Galutinių ezultatų pateikimo formatas:"<<endl;
+    cout << "════════════════════════════════════════════════════" << endl;
+    cout<<"vidurkis     rezultatų vidurkis"<<endl;
+    cout<<"mediana      rezultatų mediana"<<endl;
+    cout<<"abu          rezultatų vidurkis ir mediana"<<endl;
+    cout << "════════════════════════════════════════════════════" << endl;
+
 
     do {
     cin >> rezultato_tipas; 
@@ -67,18 +71,23 @@ int main(){
 
     if(rezimas == 3 || rezimas == 5){
         if(rezimas==5){
-            cout << "Pagal ka noretumete rusiuoti duomenis?"<<endl;
-            cout << "1   pagal varda"<< endl;
-            cout << "2   pagal pavarde"<< endl;
-            cout << "3   pagal galutini pazymi"<< endl;
+            cout << "════════════════════════════════════════════════════" << endl;
+            cout << "Pagal ką norėtumėte rūšiuoti duomenis?"<<endl;
+            cout << "════════════════════════════════════════════════════" << endl;
+            cout << "1    pagal vardą"<< endl;
+            cout << "2    pagal pavardą"<< endl;
+            cout << "3    pagal galutinį pazymį"<< endl;
+            cout << "════════════════════════════════════════════════════" << endl;
             cin>>pagal_ka_rusuoti;
             cout << endl;
-            cout << "v1.0 konteineriu strategijos:"<<endl;
+            cout << "════════════════════════════════════════════════════" << endl;
+            cout << "v1.0 konteinerių strategijos:"<<endl;
+            cout << "════════════════════════════════════════════════════" << endl;
             cout << "0   originalus metodas"<< endl;
             cout << "1   du nauji to paties tipo konteineriai"<< endl;
             cout << "2   panaudojant tik vieną naują konteinerį: vargšiukai"<< endl;
             cout << "3   panaudojant efektyvius konteinerius"<< endl;
-
+            cout << "════════════════════════════════════════════════════" << endl;
             cin>> strategija;
 
         } else {

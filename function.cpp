@@ -485,12 +485,12 @@ void file_nuskaitymas_list(string path, string rezultato_tipas, int rezimas, int
         geri.close();
         blogi.close();
             }
-        }   
+        }
+    }   
     else {
         lenteles_atvaizdavimas_list_file(rezultato_tipas, students);
         }
-    }
-}  
+    } 
 
 void sorting_values_list(list<Studentas>& klasiu_vektorius, int pagal_ka){
     klasiu_vektorius.sort([&](const Studentas &a, const Studentas &b) {

@@ -7,6 +7,7 @@
 #include <sstream>
 #include <chrono>
 #include <list>
+#include <algorithm>
 
 using namespace std;
 
