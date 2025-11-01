@@ -96,7 +96,7 @@ void file_nuskaitymas(string path, string rezultato_tipas, int rezimas, int paga
         string token;
         vector<string> tokens;
         Studentas Laik;
-        double sum=0;
+        //double sum=0;
 
         if (lineNum % 10000 == 0 && lineNum!=0) {
             cout << "Nuskaitytų eilučių skaičius: "<< lineNum << endl;
@@ -257,7 +257,7 @@ void generated_files(int n){
     fstream output_file;
     double rezultatas;
     int grade;
-    double sum;
+    //double sum;
     int nd_kiekis;
     vector<int> skaiciu_vektorius;
 
@@ -337,7 +337,7 @@ void file_nuskaitymas_list(string path, string rezultato_tipas, int rezimas, int
         string token;
         vector<string> tokens;
         Studentas Laik;
-        double sum=0;
+        //double sum=0;
 
         if (lineNum % 10000 == 0 && lineNum!=0) {
             cout << "Nuskaitytų eilučių skaičius: "<< lineNum << endl;

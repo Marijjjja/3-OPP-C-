@@ -72,7 +72,8 @@ int main(){
         // cout << "Objekto adresas atmintyje: " << &Grupe.back() << endl;
     }
     if(rezimas != 5 && rezimas != 3){
-    lenteles_atvaizdavimas_list(rezultato_tipas, Grupe);}
+    lenteles_atvaizdavimas_list(rezultato_tipas, Grupe);
+    }
 
     if(rezimas == 3 || rezimas == 5){
         if(rezimas==5){
