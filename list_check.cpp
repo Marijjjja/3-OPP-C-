@@ -13,7 +13,7 @@ using namespace std;
 
 int main(){
     list<Studentas> Grupe;
-    int studentu_kiekis;
+    int studentu_kiekis = 0;
     string rezultato_tipas;
     int rezimas;
     string path;
@@ -21,9 +21,15 @@ int main(){
     int pagal_ka_rusuoti;
     int strategija;
 
-    cout<<"-------PASTABA-------"<<endl;
-    cout<<"dirbate list rezime"<<endl;
-    cout<<"---------------------"<<endl;
+    signal(SIGINT, handleInterrupt);
+
+    cout << "\n";
+    cout << "╔══════════════════════╗\n";
+    cout << "║        PASTABA       ║\n";
+    cout << "╠══════════════════════╣\n";
+    cout << "║ Dirbate List režimus ║\n";
+    cout << "╚══════════════════════╝\n";
+    cout << "\n";
 
     rezimas = ivadas();
 
@@ -37,13 +43,13 @@ int main(){
     }
 
     cout << endl;
-    cout << "════════════════════════════════════════════════════" << endl;
-    cout<<"Galutinių ezultatų pateikimo formatas:"<<endl;
-    cout << "════════════════════════════════════════════════════" << endl;
-    cout<<"vidurkis     rezultatų vidurkis"<<endl;
-    cout<<"mediana      rezultatų mediana"<<endl;
-    cout<<"abu          rezultatų vidurkis ir mediana"<<endl;
-    cout << "════════════════════════════════════════════════════" << endl;
+    cout << "═════════════════════════════════════════" << endl;
+    cout<<"   Galutinių ezultatų pateikimo formatas:"<<endl;
+    cout << "═════════════════════════════════════════" << endl;
+    cout<<"   vidurkis     rezultatų vidurkis"<<endl;
+    cout<<"   mediana      rezultatų mediana"<<endl;
+    cout<<"   abu          rezultatų vidurkis ir mediana"<<endl;
+    cout << "═════════════════════════════════════════" << endl;
 
     do {
     cin >> rezultato_tipas; 
@@ -63,11 +69,11 @@ int main(){
     for(int j=0; j<studentu_kiekis; j++){
         if(rezimas==1){
             cout<<"Iveskite studenta: "<<j+1<<"/"<<studentu_kiekis<<endl;
-            Grupe.push_back(rankinis_ivedimas(rezultato_tipas)); //redundant tas tipas
+            Grupe.push_back(rankinis_ivedimas()); //redundant tas tipas
         }
         else if (rezimas == 2){
             cout<<"Iveskite studenta: "<<j+1<<"/"<<studentu_kiekis<<endl;
-            Grupe.push_back(atisitiktiniai_skaiciai(rezultato_tipas)); //redundant tas tipas
+            Grupe.push_back(atisitiktiniai_skaiciai()); //redundant tas tipas
         }
         // cout << "Objekto adresas atmintyje: " << &Grupe.back() << endl;
     }
@@ -78,7 +84,7 @@ int main(){
     if(rezimas == 3 || rezimas == 5){
         if(rezimas==5){
             cout << "════════════════════════════════════════════════════" << endl;
-            cout << "Pagal ką norėtumėte rūšiuoti duomenis?"<<endl;
+            cout << "   Pagal ką norėtumėte rūšiuoti duomenis?"<<endl;
             cout << "════════════════════════════════════════════════════" << endl;
             cout << "1    pagal vardą"<< endl;
             cout << "2    pagal pavardą"<< endl;

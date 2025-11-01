@@ -12,13 +12,15 @@ using namespace std;
 
 int main(){
     vector<Studentas> Grupe;
-    int studentu_kiekis;
+    int studentu_kiekis=0;
     string rezultato_tipas;
     int rezimas;
     string path;
     int number;
     int pagal_ka_rusuoti;
     int strategija;
+
+    signal(SIGINT, handleInterrupt);
 
     rezimas = ivadas();
 
@@ -59,11 +61,11 @@ int main(){
     for(int j=0; j<studentu_kiekis; j++){
         if(rezimas==1){
             cout<<"Iveskite studenta: "<<j+1<<"/"<<studentu_kiekis<<endl;
-            Grupe.push_back(rankinis_ivedimas(rezultato_tipas)); //redundant tas tipas
+            Grupe.push_back(rankinis_ivedimas()); //redundant tas tipas
         }
         else if (rezimas == 2){
             cout<<"Iveskite studenta: "<<j+1<<"/"<<studentu_kiekis<<endl;
-            Grupe.push_back(atisitiktiniai_skaiciai(rezultato_tipas)); //redundant tas tipas
+            Grupe.push_back(atisitiktiniai_skaiciai()); //redundant tas tipas
         }
         cout << "Objekto adresas atmintyje: " << &Grupe.back() << endl;
     }

@@ -8,6 +8,7 @@
 #include <chrono>
 #include <list>
 #include <algorithm>
+#include <csignal> 
 
 using namespace std;
 
@@ -23,8 +24,9 @@ struct Studentas{
 template<typename F>
 void lentele(const vector<Studentas>& vestud_vectorctor, const string& header, F function);
 
-Studentas rankinis_ivedimas(string tipas);
-Studentas atisitiktiniai_skaiciai(string tipas);
+void handleInterrupt(int);
+Studentas rankinis_ivedimas();
+Studentas atisitiktiniai_skaiciai();
 // Kategorizacija studento_kategorizacija(vector<Studentas> &vektorius);
 
 double mean_calculation(vector<int> value);

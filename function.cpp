@@ -1,8 +1,7 @@
 #include "header.h"
 
-Studentas rankinis_ivedimas(string tipas){
+Studentas rankinis_ivedimas(){
     Studentas Laik;
-    int sum=0;
     string m;
     int grade;
         
@@ -14,7 +13,6 @@ Studentas rankinis_ivedimas(string tipas){
     while (cin >> grade) {
         if (grade == -1) break;        // stop condition
         Laik.namu_darbu_balas.push_back(grade);
-        sum += grade;
     }
 
     cout<<"Ivesk egzamino rezultata: "; 
@@ -22,10 +20,9 @@ Studentas rankinis_ivedimas(string tipas){
     return Laik;
 }
 
-Studentas atisitiktiniai_skaiciai(string tipas){
+Studentas atisitiktiniai_skaiciai(){
     Studentas Laik;
     int namu_darbu_kiekis;
-    int sum=0;
     int grade;
     string m;
         
@@ -44,7 +41,6 @@ Studentas atisitiktiniai_skaiciai(string tipas){
     for(int i=0; i<namu_darbu_kiekis; i++){
         grade = dist(gen);
         Laik.namu_darbu_balas.push_back(grade);
-        sum += grade;
     }
 
     Laik.egzas = dist(gen);
@@ -81,7 +77,7 @@ void file_nuskaitymas(string path, string rezultato_tipas, int rezimas, int paga
     }
 
     //skirta nustatyti kur koks stulpelis
-    for (int i=0; i<header.size(); i++) {
+    for (size_t i=0; i<header.size(); i++) {
         string col = header[i];
         if (col.find("ardas") != string::npos) nameIdx = i;
         else if (col.find("avar") != string::npos) surnameIdx = i;
@@ -96,7 +92,6 @@ void file_nuskaitymas(string path, string rezultato_tipas, int rezimas, int paga
         string token;
         vector<string> tokens;
         Studentas Laik;
-        //double sum=0;
 
         if (lineNum % 10000 == 0 && lineNum!=0) {
             cout << "Nuskaitytų eilučių skaičius: "<< lineNum << endl;
@@ -256,8 +251,6 @@ void generated_files(int n){
     ifstream inFile;
     fstream output_file;
     double rezultatas;
-    int grade;
-    //double sum;
     int nd_kiekis;
     vector<int> skaiciu_vektorius;
 
@@ -323,7 +316,7 @@ void file_nuskaitymas_list(string path, string rezultato_tipas, int rezimas, int
     }
 
     //skirta nustatyti kur koks stulpelis
-    for (int i=0; i<header.size(); i++) {
+    for (size_t i=0; i<header.size(); i++) {
         string col = header[i];
         if (col.find("ardas") != string::npos) nameIdx = i;
         else if (col.find("avar") != string::npos) surnameIdx = i;
@@ -337,7 +330,6 @@ void file_nuskaitymas_list(string path, string rezultato_tipas, int rezimas, int
         string token;
         vector<string> tokens;
         Studentas Laik;
-        //double sum=0;
 
         if (lineNum % 10000 == 0 && lineNum!=0) {
             cout << "Nuskaitytų eilučių skaičius: "<< lineNum << endl;

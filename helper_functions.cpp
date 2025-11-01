@@ -1,5 +1,10 @@
 #include "header.h"
 
+void handleInterrupt(int signal) {
+    cout << "\n ⚠️  Programos veikimas buvo nutrauktas! \n";
+    exit(0);
+}
+
 double mean_student(const Studentas& s) {
     return mean_calculation(s.namu_darbu_balas);
 }
