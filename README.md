@@ -1,3 +1,85 @@
+# Studentų rezultatų valdymo sistema
+
+Ši programa sukurta siekiant palengvinti studentų pažymių įvedimą, apdorojimą, rūšiavimą bei rezultatų analizę, naudojant C++ kalbą ir įvairius STL konteinerius (vector, list). Sistema leidžia dirbti tiek su duomenimis, įvedamais rankiniu būdu, tiek su duomenimis, generuojamais ar nuskaitomais iš failų.
+
+## Projekto struktūra
+
+main.cpp – pagrindinis failas, skirtas darbui su vektoriaus konteineriu.
+list_check.cpp – alternatyvi programos versija, dirbanti su sąrašo (list) konteineriu.
+function.cpp – funkcijos, atsakingos už duomenų nuskaitymą, generavimą, rūšiavimą ir išsaugojimą.
+front_end_functions.cpp – vartotojo sąsajos funkcijos: lentelių spausdinimas, rezultatų pateikimas ekrane ar faile.
+helper_functions.cpp – pagalbinės funkcijos (vidurkių, medianų skaičiavimas, rikiavimas ir kt.).
+header.h – visų struktūrų, prototipų ir bibliotekų aprašas.
+Makefile – automatizuotas projekto kompiliavimo ir paleidimo įrankis Unix tipo sistemoms.
+
+## Funkcionalumas
+
+### Programa suteikia šias galimybes:
+
+**Rankinis duomenų įvedimas** – vartotojas pats įveda studentų vardus, pavardes, namų darbų pažymius ir egzamino rezultatą. <br>
+**Dalinis automatizavimas** – vartotojas įveda vardą ir pavardę, o pažymiai sugeneruojami atsitiktinai. <br>
+**Duomenų nuskaitymas iš failo** – programa perskaito duomenis iš pateikto .txt failo. <br>
+**Atsitiktinių duomenų generavimas** – automatiškai sugeneruojamas studentų failas su nurodytu eilučių skaičiumi. <br>
+**Studentų skirstymas pagal rezultatus** – rezultatai padalinami į dvi kategorijas: išlaikę studentai (galutinis balas ≥ 5.0); neišlaikę studentai (galutinis balas < 5.0). <br>
+**Rezultatų pateikimas** – vartotojas gali pasirinkti rezultatų pateikimo formatą: pagal vidurkį; pagal medianą; pagal vidurkį ir medianą; <br>
+**Rikiavimas** – galima rikiuoti pagal vardą, pavardę arba galutinį pažymį. <br>
+**Konteinerių strategijos** – įgyvendintos kelios duomenų skirstymo strategijos, leidžiančios įvertinti veikimo efektyvumą: <br>
+- 0 – originalus metodas
+- 1 – du nauji konteineriai (gerų ir silpnų studentų)
+- 2 – vienas papildomas konteineris (vargšiukai)
+- 3 – efektyvūs STL metodai (pvz., find_if, erase, copy_if)
+
+## Naudojimosi instrukcija
+1. Atidarykite terminalą projekto kataloge.
+2. Kompiliuokite projektą naudodami make: **make run_vector** arba **make run_list**
+3. priklausomai nuo pasirinkto konteinerio tipo
+4.Sekite programos nurodymus
+5. Pasirinkite režimą (1–5)
+6. Įveskite duomenis arba nurodykite failo kelią
+7. Pasirinkite rezultatų pateikimo formatą
+8. Jei reikia, pasirinkite rūšiavimo ir strategijos tipą
+9. Rezultatai bus išvedami ekrane arba įrašomi į failus: rezultatas.txt – pagrindinis rezultatų failas; geri_rezultatai.txt – studentai su galutiniu balu ≥ 5.0; prasti_rezultatai.txt – studentai su galutiniu balu < 5.0
+
+## Įdiegimo instrukcija
+### Reikalavimai
+- g++ kompiliatorius (C++11 arba naujesnė versija)
+- Unix / macOS / Linux aplinka (arba Windows su make palaikymu)
+
+### Diegimas ir paleidimas
+
+- Atsisiųskite arba klonuokite projektą: <br>
+git clone https://github.com/<tavo_vartotojo_vardas>/<projekto_pavadinimas>.git <br>
+cd <projekto_pavadinimas> <br>
+
+- Sukompiliuokite programą: <br>
+make <br>
+
+- Paleiskite norimą versiją: <br>
+
+make run_vector   # darbui su vector konteineriu <br>
+make run_list     # darbui su list konteineriu <br>
+
+- Norėdami išvalyti sugeneruotus failus: <br>
+
+make clean <br>
+
+## Releasai ir rezultatai
+### Versija	Aprašymas	Pagrindiniai pakeitimai
+1. v1.0	Pradinė versija	Įgyvendintas pagrindinis funkcionalumas (rankinis įvedimas, atsitiktiniai duomenys, failų nuskaitymas, rezultatų išvedimas).
+2. v1.1	Optimizuotas kodas	Įtrauktos duomenų skirstymo strategijos, patobulintas veikimo laiko matavimas ir rezultatų rūšiavimas.
+3. v1.2	Didesnių duomenų palaikymas	Pridėtas konteinerio list palaikymas, signalų gaudymas (Ctrl + C) ir patobulintas Makefile.
+
+## Testavimo rezultatai
+Testuojant skirtingus strategijų variantus pastebėta:
+
+1. Strategija 1 – aiškus, dvigubas konteinerių užpildymas metodas.
+2. Strategija 2 – greičiausiai suveikęs variantas, nes duomenys trinami vietoje.
+3. Strategija 3 – efektyviausias, naudojantis STL algoritmus (find_if).
+
+Projektą parengė Marija Rapševičiūtė,
+2025 m.
+
+
 # Spartos analizė (v1.0)
 ## Strategijų spartos patikrinimas: Duomenų rūšiavimas į dvi kategorijas
 
