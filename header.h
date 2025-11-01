@@ -8,7 +8,6 @@
 #include <chrono>
 #include <list>
 #include <algorithm>
-#include <csignal> 
 
 using namespace std;
 
@@ -20,11 +19,9 @@ struct Studentas{
     double galutinis_balas = 0;
     };
 
-
 template<typename F>
 void lentele(const vector<Studentas>& vestud_vectorctor, const string& header, F function);
 
-void handleInterrupt(int);
 Studentas rankinis_ivedimas();
 Studentas atisitiktiniai_skaiciai();
 // Kategorizacija studento_kategorizacija(vector<Studentas> &vektorius);

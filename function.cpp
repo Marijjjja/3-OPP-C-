@@ -204,43 +204,32 @@ void file_nuskaitymas(string path, string rezultato_tipas, int rezimas, int paga
             }
 
         }
-        if (strategija==3){
-            string metodas;
-            cout<< endl;
-            cout << "Pasirinkite metoda: "<< endl;
-            cout << "find_if" << endl;
-            cout << "" << endl;
-            cout<< endl;
-            cin >> metodas;
+        if (strategija == 3) {
+            vector<Studentas> vargsiukai;
 
-            if(metodas == "find_if"){
-                vector<Studentas> vargsiukai;
-
-                auto it = find_if(students.begin(), students.end(),
+            auto it = find_if(students.begin(), students.end(),
                 [](const Studentas& s) { return s.galutinis_balas == 5.0; });
 
-                if (it != students.end()){
-                    vector<Studentas> vargsiukai(students.begin(),it);
-                    students.erase(students.begin(), it);
-                }
-                
-                for(auto& i: vargsiukai){
-                    blogi << left << setw(18) << i.vardas
-                    << setw(18) << i.pav
-                    << setw(18) << i.galutinis_balas << endl;
-                }
+            if (it != students.end()) {
+                vargsiukai = vector<Studentas>(students.begin(), it); 
+                students.erase(students.begin(), it);
+            }
 
-                for(auto& i: students){
-                    geri << left << setw(18) << i.vardas
+            for (auto& i : vargsiukai) {
+                blogi << left << setw(18) << i.vardas
                     << setw(18) << i.pav
                     << setw(18) << i.galutinis_balas << endl;
-                }
+            }
+
+            for (auto& i : students) {
+                geri << left << setw(18) << i.vardas
+                    << setw(18) << i.pav
+                    << setw(18) << i.galutinis_balas << endl;
             }
         }
 
         geri.close();
         blogi.close();
-
     }
     else {
         lenteles_atvaizdavimas_file(rezultato_tipas, students);
@@ -386,7 +375,7 @@ void file_nuskaitymas_list(string path, string rezultato_tipas, int rezimas, int
 
             target << left << setw(18) << i.vardas
                 << setw(18) << i.pav
-                << setw(18) << i.galutinis_balas << endl; //sita reikia sutvarkyti gale
+                << setw(18) << i.galutinis_balas << endl;
                 }
         }
         if(strategija==1){
@@ -441,43 +430,32 @@ void file_nuskaitymas_list(string path, string rezultato_tipas, int rezimas, int
             }
         }
 
-        if (strategija==3){
-            string metodas;
-            cout<< endl;
-            cout << "Pasirinkite metoda: "<< endl;
-            cout << "find_if" << endl;
-            cout << "" << endl;
-            cout<< endl;
-            cin >> metodas;
+        if (strategija == 3) {
+            vector<Studentas> vargsiukai;
 
-            if(metodas == "find_if"){
-            
-
-                vector<Studentas> vargsiukai;
-
-                auto it = find_if(students.begin(), students.end(),
+            auto it = find_if(students.begin(), students.end(),
                 [](const Studentas& s) { return s.galutinis_balas == 5.0; });
-                // cout << distance(students.begin(), it);
 
-                if (it != students.end()){
-                    vector<Studentas> vargsiukai(students.begin(),it);
-                    students.erase(students.begin(), it);
-                }
-                
-                for(auto& i: vargsiukai){
-                    blogi << left << setw(18) << i.vardas
+            if (it != students.end()) {
+                vargsiukai = vector<Studentas>(students.begin(), it);
+                students.erase(students.begin(), it);
+            }
+
+            for (auto& i : vargsiukai) {
+                blogi << left << setw(18) << i.vardas
                     << setw(18) << i.pav
                     << setw(18) << i.galutinis_balas << endl;
-                }
+            }
 
-                for(auto& i: students){
-                    geri << left << setw(18) << i.vardas
+            for (auto& i : students) {
+                geri << left << setw(18) << i.vardas
                     << setw(18) << i.pav
-                    << setw(18) << i.galutinis_balas << endl;}
-        geri.close();
-        blogi.close();
+                    << setw(18) << i.galutinis_balas << endl;
             }
         }
+
+        geri.close();
+        blogi.close();
     }   
     else {
         lenteles_atvaizdavimas_list_file(rezultato_tipas, students);

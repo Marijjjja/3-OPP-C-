@@ -21,8 +21,6 @@ int main(){
     int pagal_ka_rusuoti;
     int strategija;
 
-    signal(SIGINT, handleInterrupt);
-
     cout << "\n";
     cout << "╔══════════════════════╗\n";
     cout << "║        PASTABA       ║\n";

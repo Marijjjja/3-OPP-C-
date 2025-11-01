@@ -20,8 +20,6 @@ int main(){
     int pagal_ka_rusuoti;
     int strategija;
 
-    signal(SIGINT, handleInterrupt);
-
     rezimas = ivadas();
 
     if(rezimas == 4){
