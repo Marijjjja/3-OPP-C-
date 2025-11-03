@@ -4,13 +4,21 @@
 
 ## Projekto struktūra
 
-main.cpp – pagrindinis failas, skirtas darbui su vektoriaus konteineriu.
-list_check.cpp – alternatyvi programos versija, dirbanti su sąrašo (list) konteineriu.
-function.cpp – funkcijos, atsakingos už duomenų nuskaitymą, generavimą, rūšiavimą ir išsaugojimą.
-front_end_functions.cpp – vartotojo sąsajos funkcijos: lentelių spausdinimas, rezultatų pateikimas ekrane ar faile.
-helper_functions.cpp – pagalbinės funkcijos (vidurkių, medianų skaičiavimas, rikiavimas ir kt.).
-header.h – visų struktūrų, prototipų ir bibliotekų aprašas.
-Makefile – automatizuotas projekto kompiliavimo ir paleidimo įrankis Unix tipo sistemoms.
+**Aplankai**: <br>
+Include        – antraštiniai failai (.h) <br>
+src            – šaltinio failai (.cpp) <br>
+obj            – automatiškai sukuriami objektiniai failai <br>
+bin            – sukuriami paleidžiamieji failai (program_vector, program_list) <br>
+
+**File'ai**: <br>
+main.cpp – pagrindinis failas, skirtas darbui su vektoriaus konteineriu. <br>
+list_check.cpp – alternatyvi programos versija, dirbanti su sąrašo (list) konteineriu.<br>
+function.cpp – funkcijos, atsakingos už duomenų nuskaitymą, generavimą, rūšiavimą ir išsaugojimą. <br>
+front_end_functions.cpp – vartotojo sąsajos funkcijos: lentelių spausdinimas, rezultatų pateikimas ekrane ar faile. <br>
+helper_functions.cpp – pagalbinės funkcijos (vidurkių, medianų skaičiavimas, rikiavimas ir kt.). <br>
+header.h – visų struktūrų, prototipų ir bibliotekų aprašas. <br>
+Makefile – automatizuotas projekto kompiliavimo ir paleidimo įrankis Unix tipo sistemoms. <br>
+README.md – projekto dokumentacija. <br>
 
 ## Funkcionalumas
 
@@ -45,23 +53,25 @@ Makefile – automatizuotas projekto kompiliavimo ir paleidimo įrankis Unix tip
 - g++ kompiliatorius (C++11 arba naujesnė versija)
 - Unix / macOS / Linux aplinka (arba Windows su make palaikymu)
 
-### Diegimas ir paleidimas
+## Įdiegimo ir paleidimo veiksmai (macOS / Linux)
 
-- Atsisiųskite arba klonuokite projektą: <br>
-git clone https://github.com/<tavo_vartotojo_vardas>/<projekto_pavadinimas>.git <br>
-cd <projekto_pavadinimas> <br>
+- Atsisiųskite projektą iš GitHub:
+   ```bash
+  git clone https://github.com/Marijjjja/Objektinis-programavimas-su-C-3-semestras-.git
+  cd Objektinis-programavimas-su-C-3-semestras-
 
 - Sukompiliuokite programą: <br>
-make <br>
+  ```bash
+  make
 
 - Paleiskite norimą versiją: <br>
-
-make run_vector   # darbui su vector konteineriu <br>
-make run_list     # darbui su list konteineriu <br>
+  ```bash
+  make run_vector   # darbui su vector konteineriu 
+  make run_list     # darbui su list konteineriu
 
 - Norėdami išvalyti sugeneruotus failus: <br>
-
-make clean <br>
+  ```bash
+  make clean 
 
 ## Releasai ir rezultatai
 ### Versija	Aprašymas	Pagrindiniai pakeitimai
