@@ -3,21 +3,17 @@
 int ivadas(){
     int rezimas;
 
-    cout << " " << endl;
-    cout << " --- --- --- --- --- --- --- --- --- ---  " << endl;
-    cout << " ---   STUDENTU REZULTATU SISTEMA   --- " << endl;
-    cout << " --- --- --- --- --- --- --- --- --- ---  " << endl;
-    cout << " " << endl;
-
-    cout << "Pasirinkite rezima: " << endl;
-    cout << "1:   Įvesti viską rankiniu būdu" << endl;
-    cout << "2:   Vardas/pavardė ranka, pažymiai - atsitiktiniai" << endl;
-    cout << "3:   Nuskaityti duomenis iš failo" << endl;
-    cout << "--- --- --- v0.2 funkcijos --- --- ---" << endl;
-    cout << "4:   Generuoti atsitiktinius duomenis" << endl;
-    cout << "5:   Rūšiuoti į du failus" << endl;
-    cout<<endl;
-    cout<< " --- --- --- --- --- --- --- --- --- ---  " << endl;
+    cout << "\n";
+    cout << "╔════════════════════════════════════════════════════════════╗\n";
+    cout << "║                  STUDENTŲ REZULTATŲ SISTEMA                ║\n";
+    cout << "╠════════════════════════════════════════════════════════════╣\n";
+    cout << "║  1    Įvesti viską rankiniu būdu                           ║\n";
+    cout << "║  2    Vardas/pavardė ranka, pažymiai - atsitiktiniai       ║\n";
+    cout << "║  3    Nuskaityti duomenis iš failo                         ║\n";
+    cout << "║  4    Generuoti atsitiktinius duomenis                     ║\n";
+    cout << "║  5    Rūšiuoti į du failus                                 ║\n";
+    cout << "╚════════════════════════════════════════════════════════════╝\n";
+    cout << "\n";
 
     while (true) {
         if (cin >> rezimas && rezimas >= 1 && rezimas <= 5) {
