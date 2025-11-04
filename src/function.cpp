@@ -184,7 +184,7 @@ void file_nuskaitymas(string path, string rezultato_tipas, int rezimas, int paga
         if(strategija==2){
             vector<Studentas> vargsiukas;
 
-            copy_if(students.begin(), students.end(),back_inserter(vargsiukas),
+            copy_if(students.begin(), students.end(), back_inserter(vargsiukas),
              [](const Studentas& s) { return s.galutinis_balas < 5.0; });
 
             students.erase(remove_if(students.begin(), students.end(),
@@ -379,6 +379,7 @@ void file_nuskaitymas_list(string path, string rezultato_tipas, int rezimas, int
                 }
         }
         if(strategija==1){
+            auto start2 = std::chrono::high_resolution_clock::now();    // Paleisti
             list<Studentas> vargsiukas;
             list<Studentas> galvocius;
             
@@ -388,6 +389,9 @@ void file_nuskaitymas_list(string path, string rezultato_tipas, int rezimas, int
                 else
                     vargsiukas.push_back(i);
             }
+            auto end2 = std::chrono::high_resolution_clock::now();      // Stabdyti
+            std::chrono::duration<double> diff2 = end2-start2;            // Skirtumas (s)
+            std::cout << "Surasyti i fileus uztruko: "<< diff2.count() << " s\n";
 
 
             for(auto& i: galvocius){
@@ -404,20 +408,24 @@ void file_nuskaitymas_list(string path, string rezultato_tipas, int rezimas, int
         }
 
         if(strategija==2){
-            list<Studentas> vargsiukas;
-            auto start2 = std::chrono::high_resolution_clock::now();    // Paleisti
+            list<Studentas> vargsiukai;
 
-            copy_if(students.begin(), students.end(),back_inserter(vargsiukas),
-             [](const Studentas& s) { return s.galutinis_balas < 5.0; });
+            auto start = std::chrono::high_resolution_clock::now();
 
-            students.erase(remove_if(students.begin(), students.end(),
-                            [](const Studentas& s) { return s.galutinis_balas < 5.0; }), students.end());
+            for (auto it = students.begin(); it != students.end(); ) {
+                if (it->galutinis_balas < 5.0) {
+                    vargsiukai.splice(vargsiukai.end(), students, it++);
+                } else {
+                    ++it;
+                }
+            }
 
-            auto end2 = std::chrono::high_resolution_clock::now();      // Stabdyti
-            std::chrono::duration<double> diff2 = end2-start2;            // Skirtumas (s)
-            std::cout << "Surasyti i fileus uztruko: "<< diff2.count() << " s\n";
+            auto end = std::chrono::high_resolution_clock::now();
+            std::chrono::duration<double> diff = end - start;
+            std::cout << "Skaidymas i vargsiukus ir kietiakus uztruko: " 
+                    << diff.count() << " s\n";
 
-            for(auto& i: vargsiukas){
+            for(auto& i: vargsiukai){
                 blogi << left << setw(18) << i.vardas
                 << setw(18) << i.pav
                 << setw(18) << i.galutinis_balas << endl;
@@ -431,15 +439,26 @@ void file_nuskaitymas_list(string path, string rezultato_tipas, int rezimas, int
         }
 
         if (strategija == 3) {
-            vector<Studentas> vargsiukai;
+            
+            auto start = std::chrono::high_resolution_clock::now();
+            list<Studentas> vargsiukai;
 
-            auto it = find_if(students.begin(), students.end(),
-                [](const Studentas& s) { return s.galutinis_balas == 5.0; });
+            auto it = std::partition(students.begin(), students.end(),
+                [](const Studentas& s) { return s.galutinis_balas < 5.0; });
 
-            if (it != students.end()) {
-                vargsiukai = vector<Studentas>(students.begin(), it);
-                students.erase(students.begin(), it);
-            }
+            vargsiukai.splice(vargsiukai.begin(), students, students.begin(), it);
+
+            // auto it = find_if(students.begin(), students.end(),
+            //     [](const Studentas& s) { return s.galutinis_balas == 5.0; });
+
+            // if (it != students.end()) {
+            //     vargsiukai = list<Studentas>(students.begin(), it);
+            //     students.erase(students.begin(), it);
+            // }
+            auto end = std::chrono::high_resolution_clock::now();
+            std::chrono::duration<double> diff = end - start;
+            std::cout << "Skaidymas i vargsiukus ir kietiakus uztruko: " 
+                    << diff.count() << " s\n";
 
             for (auto& i : vargsiukai) {
                 blogi << left << setw(18) << i.vardas

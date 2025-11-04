@@ -15,35 +15,28 @@ COMMON_OBJS = $(COMMON_SRCS:$(SRC_DIR)/%.cpp=$(OBJ_DIR)/%.o)
 MAIN_VECTOR = $(SRC_DIR)/main.cpp
 MAIN_LIST   = $(SRC_DIR)/list_check.cpp
 
-# Default target
 all: dirs $(BIN_VECTOR) $(BIN_LIST)
 
 dirs:
 	mkdir -p $(OBJ_DIR) $(BIN_DIR)
 
-# Compile each .cpp file into .o object files
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp
 	$(CXX) $(CXXFLAGS) $(INCLUDES) -c $< -o $@
 
-# Link (Vector version)
 $(BIN_VECTOR): $(COMMON_OBJS) $(MAIN_VECTOR)
 	$(CXX) $(CXXFLAGS) $(INCLUDES) $(COMMON_OBJS) $(MAIN_VECTOR) -o $(BIN_VECTOR)
 
-# Link (List version)
 $(BIN_LIST): $(COMMON_OBJS) $(MAIN_LIST)
 	$(CXX) $(CXXFLAGS) $(INCLUDES) $(COMMON_OBJS) $(MAIN_LIST) -o $(BIN_LIST)
 
-# Run vector version
 run_vector: $(BIN_VECTOR)
 	@echo "Paleidziama vector versija..."
 	@./$(BIN_VECTOR)
 
-# Run list version
 run_list: $(BIN_LIST)
 	@echo "Paleidziama list versija..."
 	@./$(BIN_LIST)
 
-# Clean all build files
 clean:
 	rm -rf $(OBJ_DIR) $(BIN_DIR)
 
