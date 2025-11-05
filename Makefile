@@ -1,5 +1,5 @@
 CXX = g++
-CXXFLAGS = -std=c++11 -Wall -Wextra -O2
+CXXFLAGS = -std=c++17 -Wall -Wextra
 INCLUDES = -IInclude
 
 SRC_DIR = src
@@ -37,7 +37,20 @@ run_list: $(BIN_LIST)
 	@echo "Paleidziama list versija..."
 	@./$(BIN_LIST)
 
+#kompiliavimo optimizavimas
+program_O0: $(MAIN_VECTOR) $(COMMON_SRCS)
+	$(CXX) $(CXXFLAGS) $(INCLUDES) -O0 $^ -o $@
+
+program_O1: $(MAIN_VECTOR) $(COMMON_SRCS)
+	$(CXX) $(CXXFLAGS) $(INCLUDES) -O1 $^ -o $@
+
+program_O2: $(MAIN_VECTOR) $(COMMON_SRCS)
+	$(CXX) $(CXXFLAGS) $(INCLUDES) -O2 $^ -o $@
+
+program_O3: $(MAIN_VECTOR) $(COMMON_SRCS)
+	$(CXX) $(CXXFLAGS) $(INCLUDES) -O3 $^ -o $@
+
 clean:
-	rm -rf $(OBJ_DIR) $(BIN_DIR)
+	rm -rf $(OBJ_DIR) $(BIN_DIR) program_O0 program_O1 program_O2 program_O3
 
 .PHONY: all clean run_vector run_list dirs
