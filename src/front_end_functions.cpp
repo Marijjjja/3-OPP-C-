@@ -39,7 +39,7 @@ void lenteles_atvaizdavimas(string tipas, vector<Studentas> student_vector){
         cout << left << setw(10) << "Vardas" << setw(10) << "Pavarde" << setw(10) << "Rezultatas (vidurkis/mediana)"<<endl;
         cout << endl;
         for(auto i: student_vector) {
-             cout << left<< setw(10) << i.vardas << setw(10) << i.pav <<mean_student(i)<<"/"<<median_student(i)<<setw(10)<< endl;
+             cout << left<< setw(10) << i.vardas() << setw(10) << i.pavarde() <<mean_student(i)<<"/"<<median_student(i)<<setw(10)<< endl;
             }
     }
 }
@@ -74,8 +74,8 @@ void lenteles_atvaizdavimas_file(string tipas, const vector<Studentas>& student_
                     << setw(18) << "Rezultatas (vidurkis/mediana)" << endl << endl;
 
         for (auto& i : student_vector) {
-            output_file << left << setw(18) << i.vardas
-                        << setw(18) << i.pav
+            output_file << left << setw(18) << i.vardas()
+                        << setw(18) << i.pavarde()
                         << mean_student(i) << "/" << median_student(i) << endl;
         }
     }
@@ -120,8 +120,8 @@ void lenteles_atvaizdavimas_list_file(string tipas, const list<Studentas>& stude
                     << setw(18) << "Rezultatas (vidurkis/mediana)" << endl << endl;
 
         for (auto& i : student_vector) {
-            output_file << left << setw(18) << i.vardas
-                        << setw(18) << i.pav
+            output_file << left << setw(18) << i.vardas()
+                        << setw(18) << i.pavarde()
                         << mean_student(i) << "/" << median_student(i) << endl;
         }
     }
@@ -141,7 +141,7 @@ void lenteles_atvaizdavimas_list(string tipas, list<Studentas> student_vector){
         cout << left << setw(18) << "Vardas" << setw(18) << "Pavarde" << setw(18) << "Rezultatas (vidurkis/mediana)"<<endl;
         cout << endl;
         for(auto i: student_vector) {
-             cout << left<< setw(18) << i.vardas << setw(18) << i.pav <<mean_student(i)<<"/"<<median_student(i)<<setw(18)<< endl;
+             cout << left<< setw(18) << i.vardas() << setw(18) << i.pavarde() <<mean_student(i)<<"/"<<median_student(i)<<setw(18)<< endl;
             }
     }
 }
