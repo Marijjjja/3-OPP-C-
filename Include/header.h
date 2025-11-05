@@ -8,22 +8,58 @@
 #include <chrono>
 #include <list>
 
+#ifndef STUDENTAS_H
+#define STUDENTAS_H
+
 using namespace std;
 
-struct Studentas{
-    string vardas;
-    string pav;
-    vector<int> namu_darbu_balas;
-    int egzas;
-    double galutinis_balas = 0;
-    };
+class Studentas {
+    private:
+        string vardas_;
+        string pavarde_;
+        vector<int> namu_darbai_;
+        int egzaminas_;
+        double galutinis_balas_;
+
+    public:
+        //konstruktoriai <- pastato musu objekta ir ji automatiskai callinama
+        Studentas(): egzaminas_(0), galutinis_balas_(0.0){}
+        
+        Studentas(const string& vard, const string& pav)
+            : vardas_(vard), pavarde_(pav), egzaminas_(0), galutinis_balas_(0.0) {}
+
+        Studentas(const Studentas& other) = default;
+
+        //desktruktorius
+        ~Studentas() {}
+
+        //grazinti privaciom reiksmem
+        inline string vardas() const { return vardas_; }
+        inline string pavarde() const { return pavarde_; }
+        inline double galutinis_balas() const { return galutinis_balas_; }
+        inline int egzaminas() const { return egzaminas_; }
+        inline vector<int> namu_darbai() const { return namu_darbai_; }
+
+        //nustato reiksmes
+        void setVardas(const string& v) { vardas_ = v; }
+        void setPavarde(const string& p) { pavarde_ = p; }
+        void setEgzaminas(int e) { egzaminas_ = e; }
+        void setNamuDarbai(const vector<int>& nd) { namu_darbai_ = nd; }
+
+        double skaiciuotiGalutini(double (*metodas)(vector<int>)) {
+            galutinis_balas_ = 0.4 * metodas(namu_darbai_) + 0.6 * egzaminas_;
+            return galutinis_balas_;
+        }
+
+        istream& readStudent(istream& in);
+};
+#endif
 
 template<typename F>
 void lentele(const vector<Studentas>& vestud_vectorctor, const string& header, F function);
 
 Studentas rankinis_ivedimas();
 Studentas atisitiktiniai_skaiciai();
-// Kategorizacija studento_kategorizacija(vector<Studentas> &vektorius);
 
 double mean_calculation(vector<int> value);
 double median_calculation(vector<int> value);
