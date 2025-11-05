@@ -5,7 +5,7 @@ Pastaba: pasirinktas fiksuotas konteineris yra vektorius.
 **Trumpa rezultatų santrauka ir išvados**: Atlikus programos veikimo analizę paaiškėjo, kad optimizavimo lygis turi įtaką tiek duomenų nuskaitymo, tiek rūšiavimo greičiui. Naudojant aukštesnius optimizavimo lygius (-O1, -O2, -O3), abiejų — struktūros ir klasės — versijų vykdymo laikas sumažėjo. Duomenų nuskaitymo sparta abiem atvejais buvo panaši, tačiau struktūros realizacija šiek tiek pranašesnė. Didesnis skirtumas pastebėtas rūšiavimo į dvi kategorijas etape – struktūros versija veikė žymiai greičiau, ypač apdorojant didelius duomenų kiekius. Tai gali būti paaiškinama paprastesne struktūros atminties organizacija.
 
 ### Class
-Vykdomojo failo dydžiai:<b>
+Vykdomojo failo dydžiai: <br>
 
 <img width="617" height="88" alt="image" src="https://github.com/user-attachments/assets/ccba1824-145a-4119-878c-3f36bce4039d" />
 
@@ -22,7 +22,7 @@ Vykdomojo failo dydžiai:<b>
 | 1,000,000      | 1.86038 | 1.67986 | 1.70571 | 1.57313 |
 
 ### Struct
-Vykdomojo failo dydžiai:<b>
+Vykdomojo failo dydžiai:<br>
 
 <img width="600" height="86" alt="image" src="https://github.com/user-attachments/assets/b86cf370-b27b-4569-ac55-1b871f9befb8" />
 
@@ -43,6 +43,8 @@ Pastaba: pasirinktas fiksuotas konteineris yra vektorius. Greičiausiai student�
 
 **Trumpa rezultatų santrauka ir išvados**: Atlikus spartos analizę, naudojant fiksuotą konteinerį vector ir trečiąją studentų skirstymo strategiją (su STL metodu find_if), nustatyta, kad duomenų nuskaitymo ir rūšiavimo sparta skiriasi priklausomai nuo naudojamos duomenų struktūros. Struktūros (struct) versija pasižymėjo ženkliai rūšiavimu į dvi kategorijas — tiek su 100 000, tiek su 1 000 000 įrašų, rūšiavimo laikas buvo trumpesnis nei klasės (class) versijoje. Tuo tarpu duomenų nuskaitymo metu klasės realizacija veikė kiek sparčiau, tačiau šis skirtumas ne toks ryškus kaip rūšiavimo etape.
 Bendrai vertinant, struct realizacija buvo efektyvesnė našumo požiūriu, ypač apdorojant didelius duomenų kiekius, o class versija išlieka pranašesnė programos struktūros, aiškumo ir palaikomumo atžvilgiu.
+
+
 
 _Struct_
 | File'o eilučių skaičius | Duomenų nuskaitymas (s) | Rūšiavimas į dvi kategorijas (s) |
