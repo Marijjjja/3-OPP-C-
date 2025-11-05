@@ -1,11 +1,11 @@
 #include "header.h"
 
 double mean_student(const Studentas& s) {
-    return mean_calculation(s.namu_darbu_balas);
+    return mean_calculation(s.namu_darbai());
 }
 
 double median_student(const Studentas& s) {
-    return median_calculation(s.namu_darbu_balas);
+    return median_calculation(s.namu_darbai());
 }
 
 double mean_calculation(vector<int> value){
@@ -32,9 +32,9 @@ double median_calculation(vector<int> value){
 
 void sorting_values(vector<Studentas>& klasiu_vektorius, int pagal_ka){
     sort(klasiu_vektorius.begin(), klasiu_vektorius.end(), [&](const Studentas &a, const Studentas &b){
-        if(pagal_ka == 1) return a.vardas < b.vardas;
-        if(pagal_ka == 2) return a.pav < b.pav;
-        if(pagal_ka == 3) return a.galutinis_balas < b.galutinis_balas;
+        if(pagal_ka == 1) return a.vardas() < b.vardas();
+        if(pagal_ka == 2) return a.pavarde() < b.pavarde();
+        if(pagal_ka == 3) return a.galutinis_balas() < b.galutinis_balas();
         return false;
     });
 }
