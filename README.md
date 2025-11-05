@@ -2,20 +2,47 @@
 ## Spartos analizė: Kompiliatoriaus optimizavimo lygis
 Pastaba: pasirinktas fiksuotas konteineris yra vektorius.
 
-Duomenų nuskaitymas (s)
+**Trumpa rezultatų santrauka ir išvados**: Atlikus programos veikimo analizę paaiškėjo, kad optimizavimo lygis turi įtaką tiek duomenų nuskaitymo, tiek rūšiavimo greičiui. Naudojant aukštesnius optimizavimo lygius (-O1, -O2, -O3), abiejų — struktūros ir klasės — versijų vykdymo laikas sumažėjo. Duomenų nuskaitymo sparta abiem atvejais buvo panaši, tačiau struktūros realizacija šiek tiek pranašesnė. Didesnis skirtumas pastebėtas rūšiavimo į dvi kategorijas etape – struktūros versija veikė žymiai greičiau, ypač apdorojant didelius duomenų kiekius. Tai gali būti paaiškinama paprastesne struktūros atminties organizacija.
+
+### Class
+Vykdomojo failo dydžiai:<b>
+
+<img width="617" height="88" alt="image" src="https://github.com/user-attachments/assets/ccba1824-145a-4119-878c-3f36bce4039d" />
+
+**Duomenų nuskaitymas (s)**
 | File'o eilučių skaičius | -O0 | -O1 | -O2 | -O3 |
 |----------------|----------------|----------------|----------------|----------------|
 | 100,000        | 0.554275 | 0.116698 | 0.105573 | 0.10599 |
 | 1,000,000      | 4.48454 | 0.912746 | 0.941203 | 0.858183  |
 
-Rūšiavimas į dvi kategorijas (s)
+**Rūšiavimas į dvi kategorijas (s)**
 | File'o eilučių skaičius | -O0 | -O1 | -O2 | -O3 |
 |----------------|----------------|----------------|----------------|----------------|
 | 100,000        | 0.182268 | 0.163115 | 0.149936 | 0.15032 |
 | 1,000,000      | 1.86038 | 1.67986 | 1.70571 | 1.57313 |
 
+### Struct
+Vykdomojo failo dydžiai:<b>
+
+<img width="600" height="86" alt="image" src="https://github.com/user-attachments/assets/b86cf370-b27b-4569-ac55-1b871f9befb8" />
+
+**Duomenų nuskaitymas (s)**
+| File'o eilučių skaičius | -O0 | -O1 | -O2 | -O3 |
+|----------------|----------------|----------------|----------------|----------------|
+| 100,000        | 0.440509 | 0.11121 | 0.101447 | 0.16138 |
+| 1,000,000      | 4.04191 | 0.855706 | 0.00185096 | 0.89363  |
+
+**Rūšiavimas į dvi kategorijas (s)**
+| File'o eilučių skaičius | -O0 | -O1 | -O2 | -O3 |
+|----------------|----------------|----------------|----------------|----------------|
+| 100,000        | 0.0105433 | 0.00187737 | 0.888658 | 0.00172233 |
+| 1,000,000      | 0.108241 | 0.026727 | 0.0248553 | 0.0369317 |
+
 ## Spartos analizė: _struct_ vs _class_
 Pastaba: pasirinktas fiksuotas konteineris yra vektorius. Greičiausiai studentų skirstymo metodas buvo pasirinktas 3 (su STL metodu find_if)
+
+**Trumpa rezultatų santrauka ir išvados**: Atlikus spartos analizę, naudojant fiksuotą konteinerį vector ir trečiąją studentų skirstymo strategiją (su STL metodu find_if), nustatyta, kad duomenų nuskaitymo ir rūšiavimo sparta skiriasi priklausomai nuo naudojamos duomenų struktūros. Struktūros (struct) versija pasižymėjo ženkliai rūšiavimu į dvi kategorijas — tiek su 100 000, tiek su 1 000 000 įrašų, rūšiavimo laikas buvo trumpesnis nei klasės (class) versijoje. Tuo tarpu duomenų nuskaitymo metu klasės realizacija veikė kiek sparčiau, tačiau šis skirtumas ne toks ryškus kaip rūšiavimo etape.
+Bendrai vertinant, struct realizacija buvo efektyvesnė našumo požiūriu, ypač apdorojant didelius duomenų kiekius, o class versija išlieka pranašesnė programos struktūros, aiškumo ir palaikomumo atžvilgiu.
 
 _Struct_
 | File'o eilučių skaičius | Duomenų nuskaitymas (s) | Rūšiavimas į dvi kategorijas (s) |
@@ -24,14 +51,13 @@ _Struct_
 | 1,000,000      | 4.40139 | 0.169597 |
 
 _Class_
-
 | File'o eilučių skaičius | Duomenų nuskaitymas (s) | Rūšiavimas į dvi kategorijas (s) |
 |----------------|----------------|----------------|
 | 100,000        | 0.109664 | 0.148199 |
 | 1,000,000      | 0.898748 | 1.55969 |
 
-# Studentų rezultatų valdymo sistema
 
+# Studentų rezultatų valdymo sistema
 Ši programa sukurta siekiant palengvinti studentų pažymių įvedimą, apdorojimą, rūšiavimą bei rezultatų analizę, naudojant C++ kalbą ir įvairius STL konteinerius (vector, list). Sistema leidžia dirbti tiek su duomenimis, įvedamais rankiniu būdu, tiek su duomenimis, generuojamais ar nuskaitomais iš failų.
 
 ## Projekto struktūra
