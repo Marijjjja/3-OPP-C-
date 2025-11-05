@@ -50,8 +50,8 @@ void lentele(const vector<Studentas>& stud_vector, const string& header, F funct
 
     for (auto& i : stud_vector){
         double namu_darbu_dalis = function(i);
-        double galutinis_balas = i.egzas*0.6 + namu_darbu_dalis *0.4;
-        cout << left << setw(10) << i.vardas << setw(10) << i.pav << setw(10) << galutinis_balas<< endl;
+        double galutinis_balas = i.egzaminas()*0.6 + namu_darbu_dalis *0.4;
+        cout << left << setw(10) << i.vardas() << setw(10) << i.pavarde() << setw(10) << galutinis_balas<< endl;
     }
 }
 
@@ -71,7 +71,7 @@ void lenteles_atvaizdavimas_file(string tipas, const vector<Studentas>& student_
     else {
         output_file << left << setw(18) << "Vardas"
                     << setw(18) << "Pavardė"
-                    << setw(18) << "Rezultatas (vidurkis/mediana)" << endl << endl;
+                    << setw(18) << "Rezultatas (vidurkis/mediana)" << endl;
 
         for (auto& i : student_vector) {
             output_file << left << setw(18) << i.vardas()
@@ -92,9 +92,9 @@ void lentele_file(const vector<Studentas>& stud_vector, const string& header, F 
 
     for (auto& i : stud_vector) {
         double namu_darbu_dalis = function(i);
-        double galutinis_balas = i.egzas * 0.6 + namu_darbu_dalis * 0.4;
-        out << left << setw(18) << i.vardas
-            << setw(18) << i.pav
+        double galutinis_balas = i.egzaminas() * 0.6 + namu_darbu_dalis * 0.4;
+        out << left << setw(18) << i.vardas()
+            << setw(18) << i.pavarde()
             << setw(18) << galutinis_balas << endl;
     }
 }
@@ -154,9 +154,9 @@ void lentele_list_file(const list<Studentas>& stud_vector, const string& header,
 
     for (auto& i : stud_vector) {
         double namu_darbu_dalis = function(i);
-        double galutinis_balas = i.egzas * 0.6 + namu_darbu_dalis * 0.4;
-        out << left << setw(18) << i.vardas
-            << setw(18) << i.pav
+        double galutinis_balas = i.egzaminas() * 0.6 + namu_darbu_dalis * 0.4;
+        out << left << setw(18) << i.vardas()
+            << setw(18) << i.pavarde()
             << setw(18) << galutinis_balas << endl;
     }
 }
@@ -168,7 +168,7 @@ void lentele_list(const list<Studentas>& stud_vector, const string& header, F fu
 
     for (auto& i : stud_vector){
         double namu_darbu_dalis = function(i);
-        double galutinis_balas = i.egzas*0.6 + namu_darbu_dalis *0.4;
-        cout << left << setw(18) << i.vardas << setw(18) << i.pav << setw(18) << galutinis_balas<< endl;
+        double galutinis_balas = i.egzaminas()*0.6 + namu_darbu_dalis *0.4;
+        cout << left << setw(18) << i.vardas() << setw(18) << i.pavarde() << setw(18) << galutinis_balas<< endl;
     }
 }

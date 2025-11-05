@@ -33,7 +33,6 @@ Studentas atisitiktiniai_skaiciai(){
     string vard, pav;
     int grade;
     vector<int> nd;
-    int egz;
     int namu_darbu_kiekis;
         
     cout<<"Ivesk varda: "; cin>> vard;
@@ -98,7 +97,7 @@ void file_nuskaitymas(string path, string rezultato_tipas, int rezimas, int paga
     }
     
     //duomenu nuskanavimas is txt file'o ir pridejimas prie vektoriaus
-    // auto start = std::chrono::high_resolution_clock::now();    // Paleisti
+    auto start = std::chrono::high_resolution_clock::now();    // Paleisti
     while (getline(inFile, line)) {
         stringstream ss(line);
         string token;
@@ -131,9 +130,10 @@ void file_nuskaitymas(string path, string rezultato_tipas, int rezimas, int paga
         students.push_back(Laik);
         lineNum += 1;
     }
-    // auto end = std::chrono::high_resolution_clock::now();      // Stabdyti
-    // std::chrono::duration<double> diff = end-start;            // Skirtumas (s)
-    // std::cout << "Nuskaityti file'ą užtruko: "<< diff.count() << " s\n";
+    auto end = std::chrono::high_resolution_clock::now();      // Stabdyti
+    std::chrono::duration<double> diff = end-start;            // Skirtumas (s)
+    std::cout << "Nuskaityti file'ą užtruko: "<< diff.count() << " s\n";
+
     inFile.close();
 
     if(rezimas==5){
@@ -219,7 +219,7 @@ void file_nuskaitymas(string path, string rezultato_tipas, int rezimas, int paga
         }
         if (strategija == 3) {
             vector<Studentas> vargsiukai;
-
+            auto start1 = std::chrono::high_resolution_clock::now();
             auto it = find_if(students.begin(), students.end(),
                 [](const Studentas& s) { return s.galutinis_balas() == 5.0; });
 
@@ -239,6 +239,10 @@ void file_nuskaitymas(string path, string rezultato_tipas, int rezimas, int paga
                     << setw(18) << i.pavarde()
                     << setw(18) << i.galutinis_balas() << endl;
             }
+
+            auto end1 = std::chrono::high_resolution_clock::now();      // Stabdyti
+            std::chrono::duration<double> diff1 = end1-start1;            // Skirtumas (s)
+            std::cout << "Surusiuoti file'ą užtruko: "<< diff1.count() << " s\n";
         }
 
         geri.close();
