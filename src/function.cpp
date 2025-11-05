@@ -2,34 +2,47 @@
 
 Studentas rankinis_ivedimas(){
     Studentas Laik;
-    string m;
+    string vard, pav;
     int grade;
+    vector<int> nd;
+    int egz;
         
-    cout<<"Ivesk varda: "; cin>> Laik.vardas;
-    cout<<"Ivesk pavarde: "; cin>> Laik.pav;
+    cout<<"Ivesk varda: "; cin>> vard;
+    Laik.setVardas(vard);
 
+    cout<<"Ivesk pavarde: "; cin>> pav;
+    Laik.setPavarde(pav);
 
     cout << "iveskite namu darbu pazymi (iveskite -1, kad pabaigti): " << endl;
     while (cin >> grade) {
-        if (grade == -1) break;        // stop condition
-        Laik.namu_darbu_balas.push_back(grade);
+        if (grade == -1) break;  
+        nd.push_back(grade);
     }
+    Laik.setNamuDarbai(nd);
 
     cout<<"Ivesk egzamino rezultata: "; 
-    cin>> Laik.egzas;
+    cin>> egz;
+
+    Laik.setEgzaminas(egz);
+
     return Laik;
 }
 
 Studentas atisitiktiniai_skaiciai(){
     Studentas Laik;
-    int namu_darbu_kiekis;
+    string vard, pav;
     int grade;
-    string m;
+    vector<int> nd;
+    int egz;
+    int namu_darbu_kiekis;
         
-    cout<<"Ivesk varda: "; cin>> Laik.vardas;
-    cout<<"Ivesk pavarde: "; cin>> Laik.pav;
+    cout<<"Ivesk varda: "; cin>> vard;
+    Laik.setVardas(vard);
 
-    cin.ignore(numeric_limits<streamsize>::max(), '\n'); //ignoruoja paskutini 
+    cout<<"Ivesk pavarde: "; cin>> pav;
+    Laik.setPavarde(pav);
+
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
     cout << "Kiek norite, kad mokinys turetu namu darbu pazymiu?"<< endl;
     cin >> namu_darbu_kiekis;
@@ -40,10 +53,12 @@ Studentas atisitiktiniai_skaiciai(){
 
     for(int i=0; i<namu_darbu_kiekis; i++){
         grade = dist(gen);
-        Laik.namu_darbu_balas.push_back(grade);
+        nd.push_back(grade);
     }
+    Laik.setNamuDarbai(nd);
 
-    Laik.egzas = dist(gen);
+    Laik.setEgzaminas(dist(gen));
+
     return Laik; 
 }
 
@@ -55,17 +70,14 @@ void file_nuskaitymas(string path, string rezultato_tipas, int rezimas, int paga
     string line;
     string token;
     vector<Studentas> students;
-    // Kategorizacija sukagorizuoti_studentai;
     int nameIdx=-1, surnameIdx=-1, examIdx=-1;
     vector<int> homeworkIdx;
     long lineNum = 0;
 
-
-    //file'o nuskaitymas
     inFile.open(path);
     if (!inFile) {
         cout << "Nepavyko atidaryti file'o -- ivyko klaida.";
-        exit(1); // uzbaigia kodo veikima su klaida jei kazkas negerai
+        exit(1); 
     }
 
     // sutvarkome pirmaja eilute, kuri nurodo kur kokia reiksme yra:
@@ -101,18 +113,20 @@ void file_nuskaitymas(string path, string rezultato_tipas, int rezimas, int paga
         tokens.push_back(token);
         }
 
-        Laik.vardas = tokens[nameIdx];
-        Laik.pav = tokens[surnameIdx];
+        Laik.setVardas(tokens[nameIdx]);
+        Laik.setPavarde(tokens[surnameIdx]);
 
-        for (int idx: homeworkIdx) {
+        vector<int> nd;
+        for (int idx : homeworkIdx) {
             string s = tokens[idx];
             if (!s.empty())
-                Laik.namu_darbu_balas.push_back(stoi(s));
+                nd.push_back(stoi(s));
             else
-                Laik.namu_darbu_balas.push_back(0);
+                nd.push_back(0);
         }
+        Laik.setNamuDarbai(nd);
 
-        Laik.egzas = stoi(tokens[examIdx]);
+        Laik.setEgzaminas(stoi(tokens[examIdx]));
 
         students.push_back(Laik);
         lineNum += 1;
@@ -121,7 +135,6 @@ void file_nuskaitymas(string path, string rezultato_tipas, int rezimas, int paga
     // std::chrono::duration<double> diff = end-start;            // Skirtumas (s)
     // std::cout << "Nuskaityti file'ą užtruko: "<< diff.count() << " s\n";
     inFile.close();
-
 
     if(rezimas==5){
         ofstream geri("geri_rezultatai.txt");
@@ -140,7 +153,7 @@ void file_nuskaitymas(string path, string rezultato_tipas, int rezimas, int paga
             : median_calculation;
 
         for (auto& i : students) {
-            i.galutinis_balas = i.egzas*0.6 + calc(i.namu_darbu_balas)*0.4;
+            i.skaiciuotiGalutini(calc);
         }
 
         sorting_values(students, pagal_ka_rusuoti);
@@ -148,12 +161,12 @@ void file_nuskaitymas(string path, string rezultato_tipas, int rezimas, int paga
         if(strategija==0){
 
         for(auto& i : students){
-            ofstream& target = (i.galutinis_balas >= 5.0) ? geri : blogi;
+            ofstream& target = (i.galutinis_balas() >= 5.0) ? geri : blogi;
 
-            target << left << setw(18) << i.vardas
-                << setw(18) << i.pav
-                << setw(18) << i.galutinis_balas << endl;
-        }
+            target << left << setw(18) << i.vardas()
+                << setw(18) << i.pavarde()
+                << setw(18) << i.galutinis_balas() << endl;
+            }
         }
 
         if(strategija==1){
@@ -161,22 +174,22 @@ void file_nuskaitymas(string path, string rezultato_tipas, int rezimas, int paga
             vector<Studentas> galvocius;
             
             for (auto& i : students) {
-                if (i.galutinis_balas >= 5.0)
+                if (i.galutinis_balas() >= 5.0)
                     galvocius.push_back(i);
                 else
                     vargsiukas.push_back(i);
             }
 
             for(auto& i: galvocius){
-                geri << left << setw(18) << i.vardas
-                << setw(18) << i.pav
-                << setw(18) << i.galutinis_balas << endl;
+                geri << left << setw(18) << i.vardas()
+                << setw(18) << i.pavarde()
+                << setw(18) << i.galutinis_balas() << endl;
             }
 
             for(auto& i: vargsiukas){
-                blogi << left << setw(18) << i.vardas
-                << setw(18) << i.pav
-                << setw(18) << i.galutinis_balas << endl;
+                blogi << left << setw(18) << i.vardas()
+                << setw(18) << i.pavarde()
+                << setw(18) << i.galutinis_balas() << endl;
             }
 
         }
@@ -185,22 +198,22 @@ void file_nuskaitymas(string path, string rezultato_tipas, int rezimas, int paga
             vector<Studentas> vargsiukas;
 
             copy_if(students.begin(), students.end(), back_inserter(vargsiukas),
-             [](const Studentas& s) { return s.galutinis_balas < 5.0; });
+             [](const Studentas& s) { return s.galutinis_balas() < 5.0; });
 
             students.erase(remove_if(students.begin(), students.end(),
-                            [](const Studentas& s) { return s.galutinis_balas < 5.0; }), students.end());
+                            [](const Studentas& s) { return s.galutinis_balas() < 5.0; }), students.end());
 
 
             for(auto& i: vargsiukas){
-                blogi << left << setw(18) << i.vardas
-                << setw(18) << i.pav
-                << setw(18) << i.galutinis_balas << endl;
+                blogi << left << setw(18) << i.vardas()
+                << setw(18) << i.pavarde()
+                << setw(18) << i.galutinis_balas() << endl;
             }
 
             for(auto& i: students){
-                geri << left << setw(18) << i.vardas
-                << setw(18) << i.pav
-                << setw(18) << i.galutinis_balas << endl;
+                geri << left << setw(18) << i.vardas()
+                << setw(18) << i.pavarde()
+                << setw(18) << i.galutinis_balas() << endl;
             }
 
         }
@@ -208,7 +221,7 @@ void file_nuskaitymas(string path, string rezultato_tipas, int rezimas, int paga
             vector<Studentas> vargsiukai;
 
             auto it = find_if(students.begin(), students.end(),
-                [](const Studentas& s) { return s.galutinis_balas == 5.0; });
+                [](const Studentas& s) { return s.galutinis_balas() == 5.0; });
 
             if (it != students.end()) {
                 vargsiukai = vector<Studentas>(students.begin(), it); 
@@ -216,15 +229,15 @@ void file_nuskaitymas(string path, string rezultato_tipas, int rezimas, int paga
             }
 
             for (auto& i : vargsiukai) {
-                blogi << left << setw(18) << i.vardas
-                    << setw(18) << i.pav
-                    << setw(18) << i.galutinis_balas << endl;
+                blogi << left << setw(18) << i.vardas()
+                    << setw(18) << i.pavarde()
+                    << setw(18) << i.galutinis_balas() << endl;
             }
 
             for (auto& i : students) {
-                geri << left << setw(18) << i.vardas
-                    << setw(18) << i.pav
-                    << setw(18) << i.galutinis_balas << endl;
+                geri << left << setw(18) << i.vardas()
+                    << setw(18) << i.pavarde()
+                    << setw(18) << i.galutinis_balas() << endl;
             }
         }
 
@@ -274,7 +287,7 @@ void generated_files(int n){
         output_file.close();
     }
 
-//list funkcijos
+// --------------- list funkcijos --------------- 
 
 void file_nuskaitymas_list(string path, string rezultato_tipas, int rezimas, int pagal_ka_rusuoti, int strategija){
     ifstream inFile;
@@ -328,18 +341,20 @@ void file_nuskaitymas_list(string path, string rezultato_tipas, int rezimas, int
         tokens.push_back(token);
         }
 
-        Laik.vardas = tokens[nameIdx];
-        Laik.pav = tokens[surnameIdx];
+        Laik.setVardas(tokens[nameIdx]);
+        Laik.setPavarde(tokens[surnameIdx]);
 
-        for (int idx: homeworkIdx) {
+        vector<int> nd;
+        for (int idx : homeworkIdx) {
             string s = tokens[idx];
             if (!s.empty())
-                Laik.namu_darbu_balas.push_back(stoi(s));
+                nd.push_back(stoi(s));
             else
-                Laik.namu_darbu_balas.push_back(0);
+                nd.push_back(0);
         }
+        Laik.setNamuDarbai(nd);
 
-        Laik.egzas = stoi(tokens[examIdx]);
+        Laik.setEgzaminas(stoi(tokens[examIdx]));
 
         students.push_back(Laik);
         lineNum += 1;
@@ -363,7 +378,7 @@ void file_nuskaitymas_list(string path, string rezultato_tipas, int rezimas, int
             : median_calculation;
 
         for (auto& i : students) {
-            i.galutinis_balas = i.egzas*0.6 + calc(i.namu_darbu_balas)*0.4;
+            i.skaiciuotiGalutini(calc);
         }
 
         sorting_values_list(students, pagal_ka_rusuoti);
@@ -371,11 +386,11 @@ void file_nuskaitymas_list(string path, string rezultato_tipas, int rezimas, int
         if(strategija==0){
 
         for(auto& i : students){
-            ofstream& target = (i.galutinis_balas >= 5.0) ? geri : blogi;
+            ofstream& target = (i.galutinis_balas() >= 5.0) ? geri : blogi;
 
-            target << left << setw(18) << i.vardas
-                << setw(18) << i.pav
-                << setw(18) << i.galutinis_balas << endl;
+            target << left << setw(18) << i.vardas()
+                << setw(18) << i.pavarde()
+                << setw(18) << i.galutinis_balas() << endl;
                 }
         }
         if(strategija==1){
@@ -384,7 +399,7 @@ void file_nuskaitymas_list(string path, string rezultato_tipas, int rezimas, int
             list<Studentas> galvocius;
             
             for (auto& i : students) {
-                if (i.galutinis_balas >= 5.0)
+                if (i.galutinis_balas() >= 5.0)
                     galvocius.push_back(i);
                 else
                     vargsiukas.push_back(i);
@@ -395,15 +410,15 @@ void file_nuskaitymas_list(string path, string rezultato_tipas, int rezimas, int
 
 
             for(auto& i: galvocius){
-                geri << left << setw(18) << i.vardas
-                << setw(18) << i.pav
-                << setw(18) << i.galutinis_balas << endl;
+                geri << left << setw(18) << i.vardas()
+                << setw(18) << i.pavarde()
+                << setw(18) << i.galutinis_balas() << endl;
             }
 
             for(auto& i: vargsiukas){
-                blogi << left << setw(18) << i.vardas
-                << setw(18) << i.pav
-                << setw(18) << i.galutinis_balas << endl;
+                blogi << left << setw(18) << i.vardas()
+                << setw(18) << i.pavarde()
+                << setw(18) << i.galutinis_balas() << endl;
             }
         }
 
@@ -413,7 +428,7 @@ void file_nuskaitymas_list(string path, string rezultato_tipas, int rezimas, int
             auto start = std::chrono::high_resolution_clock::now();
 
             for (auto it = students.begin(); it != students.end(); ) {
-                if (it->galutinis_balas < 5.0) {
+                if (it->galutinis_balas() < 5.0) {
                     vargsiukai.splice(vargsiukai.end(), students, it++);
                 } else {
                     ++it;
@@ -426,15 +441,15 @@ void file_nuskaitymas_list(string path, string rezultato_tipas, int rezimas, int
                     << diff.count() << " s\n";
 
             for(auto& i: vargsiukai){
-                blogi << left << setw(18) << i.vardas
-                << setw(18) << i.pav
-                << setw(18) << i.galutinis_balas << endl;
+                blogi << left << setw(18) << i.vardas()
+                << setw(18) << i.pavarde()
+                << setw(18) << i.galutinis_balas() << endl;
             }
 
             for(auto& i: students){
-                geri << left << setw(18) << i.vardas
-                << setw(18) << i.pav
-                << setw(18) << i.galutinis_balas << endl;
+                geri << left << setw(18) << i.vardas()
+                << setw(18) << i.pavarde()
+                << setw(18) << i.galutinis_balas() << endl;
             }
         }
 
@@ -444,7 +459,7 @@ void file_nuskaitymas_list(string path, string rezultato_tipas, int rezimas, int
             list<Studentas> vargsiukai;
 
             auto it = std::partition(students.begin(), students.end(),
-                [](const Studentas& s) { return s.galutinis_balas < 5.0; });
+                [](const Studentas& s) { return s.galutinis_balas() < 5.0; });
 
             vargsiukai.splice(vargsiukai.begin(), students, students.begin(), it);
 
@@ -461,15 +476,15 @@ void file_nuskaitymas_list(string path, string rezultato_tipas, int rezimas, int
                     << diff.count() << " s\n";
 
             for (auto& i : vargsiukai) {
-                blogi << left << setw(18) << i.vardas
-                    << setw(18) << i.pav
-                    << setw(18) << i.galutinis_balas << endl;
+                blogi << left << setw(18) << i.vardas()
+                    << setw(18) << i.pavarde()
+                    << setw(18) << i.galutinis_balas() << endl;
             }
 
             for (auto& i : students) {
-                geri << left << setw(18) << i.vardas
-                    << setw(18) << i.pav
-                    << setw(18) << i.galutinis_balas << endl;
+                geri << left << setw(18) << i.vardas()
+                    << setw(18) << i.pavarde()
+                    << setw(18) << i.galutinis_balas() << endl;
             }
         }
 
@@ -483,10 +498,10 @@ void file_nuskaitymas_list(string path, string rezultato_tipas, int rezimas, int
 
 void sorting_values_list(list<Studentas>& klasiu_vektorius, int pagal_ka){
     klasiu_vektorius.sort([&](const Studentas &a, const Studentas &b) {
-        if (pagal_ka == 1) return a.vardas < b.vardas;
-        if (pagal_ka == 2) return a.pav < b.pav;
-        if (pagal_ka == 3) return a.galutinis_balas < b.galutinis_balas;
+        if (pagal_ka == 1) return a.vardas() < b.vardas();
+        if (pagal_ka == 2) return a.pavarde() < b.pavarde();
+        if (pagal_ka == 3) return a.galutinis_balas() < b.galutinis_balas();
         return false;
         });
-}
+    }
 
