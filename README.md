@@ -1,3 +1,19 @@
+# v1.1
+## Spartos analizė
+Pastaba: pasirinktas fiksuotas konteineris yra vektorius. Greičiausiai studentų skirstymo metodas buvo pasirinktas 3 (su STL metodu find_if)
+
+_Struct_
+| File'o eilučių skaičius | Duomenų nuskaitymas (s) | Rūšiavimas į dvi kategorijas (s) |
+|----------------|----------------|----------------|
+| 100,000        | 0.444041 | 0.035864 |
+| 1,000,000      | 4.40139 | 0.169597 |
+
+_Class_
+| File'o eilučių skaičius | Duomenų nuskaitymas (s) | Rūšiavimas į dvi kategorijas (s) |
+|----------------|----------------|----------------|----------------|
+| 100,000        | 0.109664 | 0.148199 |
+| 1,000,000      | 0.898748 | 1.55969 |
+
 # Studentų rezultatų valdymo sistema
 
 Ši programa sukurta siekiant palengvinti studentų pažymių įvedimą, apdorojimą, rūšiavimą bei rezultatų analizę, naudojant C++ kalbą ir įvairius STL konteinerius (vector, list). Sistema leidžia dirbti tiek su duomenimis, įvedamais rankiniu būdu, tiek su duomenimis, generuojamais ar nuskaitomais iš failų.
