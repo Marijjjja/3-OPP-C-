@@ -1,5 +1,5 @@
 CXX = g++
-CXXFLAGS = -std=c++17 -Wall -Wextra
+CXXFLAGS = -std=c++11 -Wall -Wextra #-O2
 INCLUDES = -IInclude
 
 SRC_DIR = src
@@ -29,11 +29,11 @@ $(BIN_VECTOR): $(COMMON_OBJS) $(MAIN_VECTOR)
 $(BIN_LIST): $(COMMON_OBJS) $(MAIN_LIST)
 	$(CXX) $(CXXFLAGS) $(INCLUDES) $(COMMON_OBJS) $(MAIN_LIST) -o $(BIN_LIST)
 
-run_vector: $(BIN_VECTOR)
+run_vector: dirs $(BIN_VECTOR)
 	@echo "Paleidziama vector versija..."
 	@./$(BIN_VECTOR)
 
-run_list: $(BIN_LIST)
+run_list: dirs $(BIN_LIST)
 	@echo "Paleidziama list versija..."
 	@./$(BIN_LIST)
 

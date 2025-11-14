@@ -7,6 +7,7 @@
 #include <sstream>
 #include <chrono>
 #include <list>
+#include <algorithm>
 
 #ifndef STUDENTAS_H
 #define STUDENTAS_H
@@ -28,10 +29,31 @@ class Studentas {
         Studentas(const string& vard, const string& pav)
             : vardas_(vard), pavarde_(pav), egzaminas_(0), galutinis_balas_(0.0) {}
 
-        Studentas(const Studentas& other) = default;
-
         //desktruktorius
-        ~Studentas() {}
+        //(RULE OF 3: 1)
+        ~Studentas(){
+            vardas_.clear();
+            pavarde_.clear();
+            namu_darbai_.clear();
+            egzaminas_ = 0 ;
+            galutinis_balas_ = 0;
+        }
+
+        //(RULE OF 3: 2)
+        Studentas(const Studentas& other) = default;
+                    
+        //(RULE OF 3: 3)
+            Studentas& operator=(const Studentas& other)
+            {
+            if (this != &other) {
+                vardas_ = other.vardas_;
+                pavarde_ = other.pavarde_;
+                namu_darbai_ = other.namu_darbai_;
+                egzaminas_ = other.egzaminas_;
+                galutinis_balas_ = other.galutinis_balas_;
+            }
+            return *this;
+            }
 
         //grazinti privaciom reiksmem
         inline string vardas() const { return vardas_; }
@@ -51,7 +73,7 @@ class Studentas {
             return galutinis_balas_;
         }
 
-        istream& readStudent(istream& in);
+        // istream& readStudent(istream& in);
 };
 #endif
 
