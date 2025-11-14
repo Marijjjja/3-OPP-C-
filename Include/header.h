@@ -73,7 +73,8 @@ class Studentas {
             return galutinis_balas_;
         }
 
-        // istream& readStudent(istream& in);
+        friend istream& operator>>(std::istream& in, Studentas& s);
+        friend ostream& operator<<(std::ostream& out, const Studentas& s);
 };
 #endif
 
