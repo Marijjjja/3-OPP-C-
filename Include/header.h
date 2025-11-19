@@ -77,7 +77,7 @@ class Studentas {
             return galutinis_balas_;
         }
 
-        //suteikia prieiga prie privaciu kintamuju
+        //suteikia prieiga prie privaciu kintamuju.
         friend istream& operator>>(istream& in, Studentas& s);
         friend ostream& operator<<(ostream& out, const Studentas& s);
 };
