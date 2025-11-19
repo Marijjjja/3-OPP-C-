@@ -26,8 +26,12 @@ class Studentas {
         //konstruktoriai <- pastato musu objekta ir ji automatiskai callinama
         Studentas(): egzaminas_(0), galutinis_balas_(0.0){}
         
-        Studentas(const string& vard, const string& pav)
-            : vardas_(vard), pavarde_(pav), egzaminas_(0), galutinis_balas_(0.0) {}
+        Studentas(const string& vard, const string& pav): Studentas()
+        {   
+            vardas_ = vard;
+            pavarde_ = pav;
+        }
+           
 
         //desktruktorius
         //(RULE OF 3: 1)
@@ -43,7 +47,7 @@ class Studentas {
         Studentas(const Studentas& other) = default;
                     
         //(RULE OF 3: 3)
-            Studentas& operator=(const Studentas& other)
+        Studentas& operator=(const Studentas& other)
             {
             if (this != &other) {
                 vardas_ = other.vardas_;
@@ -73,8 +77,9 @@ class Studentas {
             return galutinis_balas_;
         }
 
-        friend istream& operator>>(std::istream& in, Studentas& s);
-        friend ostream& operator<<(std::ostream& out, const Studentas& s);
+        //suteikia prieiga prie privaciu kintamuju
+        friend istream& operator>>(istream& in, Studentas& s);
+        friend ostream& operator<<(ostream& out, const Studentas& s);
 };
 #endif
 

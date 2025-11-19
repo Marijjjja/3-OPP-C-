@@ -398,7 +398,7 @@ void file_nuskaitymas_list(string path, string rezultato_tipas, int rezimas, int
                 }
         }
         if(strategija==1){
-            auto start2 = std::chrono::high_resolution_clock::now();    // Paleisti
+            auto start2 = std::chrono::high_resolution_clock::now();    
             list<Studentas> vargsiukas;
             list<Studentas> galvocius;
             
@@ -408,8 +408,8 @@ void file_nuskaitymas_list(string path, string rezultato_tipas, int rezimas, int
                 else
                     vargsiukas.push_back(i);
             }
-            auto end2 = std::chrono::high_resolution_clock::now();      // Stabdyti
-            std::chrono::duration<double> diff2 = end2-start2;            // Skirtumas (s)
+            auto end2 = std::chrono::high_resolution_clock::now();      
+            std::chrono::duration<double> diff2 = end2-start2;        
             std::cout << "Surasyti i fileus uztruko: "<< diff2.count() << " s\n";
 
 
@@ -467,19 +467,15 @@ void file_nuskaitymas_list(string path, string rezultato_tipas, int rezimas, int
 
             vargsiukai.splice(vargsiukai.begin(), students, students.begin(), it);
 
-            // auto it = find_if(students.begin(), students.end(),
-            //     [](const Studentas& s) { return s.galutinis_balas == 5.0; });
-
-            // if (it != students.end()) {
-            //     vargsiukai = list<Studentas>(students.begin(), it);
-            //     students.erase(students.begin(), it);
-            // }
             auto end = std::chrono::high_resolution_clock::now();
             std::chrono::duration<double> diff = end - start;
             std::cout << "Skaidymas i vargsiukus ir kietiakus uztruko: " 
                     << diff.count() << " s\n";
 
             for (auto& i : vargsiukai) {
+                // testuojama:
+                cout << i << endl;
+                
                 blogi << left << setw(18) << i.vardas()
                     << setw(18) << i.pavarde()
                     << setw(18) << i.galutinis_balas() << endl;

@@ -38,3 +38,13 @@ void sorting_values(vector<Studentas>& klasiu_vektorius, int pagal_ka){
         return false;
     });
 }
+
+ostream& operator<<(ostream& out, const Studentas& s) {
+    out << s.vardas_ << " " << s.pavarde_ << " " << s.galutinis_balas_;
+    return out;
+}
+
+istream& operator>>(istream& in, Studentas& s) {
+    in >> s.vardas_ >> s.pavarde_ >> s.egzaminas_;
+    return in;
+}
