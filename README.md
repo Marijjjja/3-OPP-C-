@@ -1,3 +1,144 @@
+# v1.2
+## Rule of 3
+### 1. **Kopijavimo konstruktorius**
+```bash
+Studentas(const Studentas& other) = default;
+```
+
+Šis konstruktorius sukuriamas automatiškai (naudojant = default), todėl perkelia visus Studentas objekto laukus iš kito objekto į naują.
+Kadangi klasėje yra tik standartinės bibliotekos tipai (string, vector<int>, int, double), šis konstruktorius saugiai atlieka gilią kopiją.
+Naudojamas, kai objektas kopijuojamas, pvz.:
+
+```bash
+Studentas a;
+Studentas b = a;   // kviečiamas kopijavimo konstruktorius
+```
+
+### 2. **Priskyrimo operatorius (kopijavimo priskyrimas)**
+```bash
+Studentas& operator=(const Studentas& other)
+{
+    if (this != &other) {
+        vardas_ = other.vardas_;
+        pavarde_ = other.pavarde_;
+        namu_darbai_ = other.namu_darbai_;
+        egzaminas_ = other.egzaminas_;
+        galutinis_balas_ = other.galutinis_balas_;
+    }
+    return *this;
+}
+```
+
+Šis operatorius apdoroja priskyrimą esamam objektui.
+Tikslas – teisingai perrašyti visas reikšmes iš kito Studentas objekto, patikrinant, kad tai nėra priskyrimas sau pačiam (this != &other).
+
+Naudojamas, kai rašoma:
+```bash
+Studentas a, b;
+a = b;   // kviečiamas priskyrimo operatorius
+```
+Jis kopijuoja: vardą, pavardę, namų darbų sąrašą, egzamino rezultatą, galutinį balą
+
+### 3. **Destruktorius**
+```bash
+~Studentas(){
+    vardas_.clear();
+    pavarde_.clear();
+    namu_darbai_.clear();
+    egzaminas_ = 0 ;
+    galutinis_balas_ = 0;
+}
+```
+
+Destruktorius kviečiamas, kai Studentas objektas baigia gyvuoti (pvz., baigiasi jo scope arba jis ištrinamas).
+Šiame projekte destruktorius išvalo laukus rankiniu būdu, nors standartiniai tipai (string, vector) tai padarytų patys.
+Tačiau pagal užduoties reikalavimus destruktorius turi būti realizuotas, kad būtų galima demonstruoti “Trijų taisyklę”.
+
+Atlikti veiksmai: išvalomi tekstiniai laukai (vardas_, pavarde_); išvalomas namų darbų sąrašas; nustatomos numatytosios reikšmės skaičiams.
+
+## Duomenų įvesties ir išvesties scenarijai
+### Duomenų įvestis
+Programa palaiko tris skirtingus įvesties metodus, kaip reikalauja užduotis:
+
+1. **Rankinis įvedimas**
+```bash
+Studentas rankinis_ivedimas();
+```
+Vartotojas pats suveda: vardą, pavardę, namų darbų pažymius (kol įvedamas -1), egzamino rezultatą
+
+2. **Automatinis (atsitiktinis) įvedimas**
+
+```bash
+Studentas atisitiktiniai_skaiciai();
+```
+Rankiniu būdų įvedami vardas, pavardė ir atsitiktinai sugeneruojami namų darbai ir egzamino balas.
+
+3. **Įvedimas iš failo**
+```bash
+void file_nuskaitymas(...);
+void file_nuskaitymas_list(...);
+```
+
+Programa nuskaito: dinaminiam ilgiui pritaikytas ND kolonas, vardą, pavardę, egzaminą.
+Failai gali būti labai dideli (pvz., 10k–1M eilučių), todėl skaitymas optimizuotas ir su laiko matavimais.
+
+### Duomenų išvestis
+
+Programa pateikia du išvesties būdus: į ekraną ir į failus. <br>
+
+1. **Išvestis į ekraną** <br>
+
+Objektai gali būti išvedami kaip atskiros reikšmės arba naudojant perdengtą operatorių:
+```bash
+cout << studentas;
+```
+
+Taip pat yra lentelių formavimo funkcijos (lentele, lenteles_atvaizdavimas), kurios išveda duomenis tvarkingomis kolonomis.
+
+2. **Išvestis į failus** <br>
+
+Rezultatai išvedami į geri_rezultatai.txt ir prasti_rezultatai.txt. <br>
+
+Išvedimas naudoja setw, left ir stulpelių formavimą:
+```bash
+ofstream out("geri_rezultatai.txt");
+out << left << setw(18) << s.vardas()
+    << setw(18) << s.pavarde()
+    << setw(18) << s.galutinis_balas() << endl;
+```
+
+## Perdengti įvesties ir išvesties metodai
+Klasėje Studentas yra realizuoti perdengti operator>> ir operator<<, kurie leidžia objektą nuskaityti ir išvesti taip pat patogiai, kaip ir bet kokį standartinį tipą. operator>> leidžia iš srauto (pvz., cin ar failo) nuskaityti vardą, pavardę ir egzamino rezultatą tiesiai į objekto laukus. operator<< apibrėžia, kaip visas Studentas objektas turi būti atvaizduojamas išvestyje — vardas, pavardė ir galutinis balas pateikiami vienoje eilutėje. Šie metodai užtikrina patogesnį ir intuityvesnį darbo su klase būdą, ypač naudojant failų įvestį/išvestį ar testuojant.
+
+Klasėje aprašyti du operatoriai:
+```bash
+operator<<
+ostream& operator<<(ostream& out, const Studentas& s) {
+    out << s.vardas_ << " " << s.pavarde_ << " " << s.galutinis_balas_;
+    return out;
+}
+```
+
+Leidžia išvesti Studentas objektą vienu sakiniu (cout << s;).
+Nustato standartinį objekto tekstinį formatą: vardas, pavardė, galutinio balo reikšmė.
+
+```bash
+operator>>
+istream& operator>>(istream& in, Studentas& s) {
+    in >> s.vardas_ >> s.pavarde_ >> s.egzaminas_;
+    return in;
+}
+```
+
+Leidžia nuskaityti Studentas objektą iš srauto (cin >> s;).
+Šiuo metu skaito vardą, pavardę ir egzaminą — užtenka demonstracijai ir užduoties reikalavimui.
+
+Panaudojimo pvz.: <br>
+<img width="237" height="67" alt="image" src="https://github.com/user-attachments/assets/2053b852-4565-4619-8123-c173282ed40c" />
+<img width="212" height="158" alt="image" src="https://github.com/user-attachments/assets/f83630d1-868a-4aa1-9765-db0f4a2ab008" />
+
+
+
 # v1.1
 ## Spartos analizė: Kompiliatoriaus optimizavimo lygis
 Pastaba: pasirinktas fiksuotas konteineris yra vektorius.
