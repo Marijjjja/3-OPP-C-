@@ -96,6 +96,11 @@ class Studentas: public Zmogus {
         //suteikia prieiga prie privaciu kintamuju.
         friend istream& operator>>(istream& in, Studentas& s);
         friend ostream& operator<<(ostream& out, const Studentas& s);
+
+        void print() const override {
+        cout << vardas_ << " " << pavarde_
+            << " galutinis: " << galutinis_balas_ << endl;
+        }
 };
 #endif
 

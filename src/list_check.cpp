@@ -60,6 +60,10 @@ int main(){
         cout << "B po to:  " << b.vardas() << " " << b.galutinis_balas() << endl;
         cout << "C po to:  " << c.vardas() << " " << c.galutinis_balas() << endl;
 
+        //v1.5 testavimas
+        // Zmogus z;
+        // Zmogus* ptr = new Zmogus();
+
     }
 
     if(rezimas == 4){
