@@ -1,3 +1,44 @@
+# v1.5
+
+Ši versija įgyvendina abstrakčią bazinę klasę Žmogus, iš jos išvestą klasę Studentas, bei pilnai palaiko Trejetuko (Rule of 3) taisyklę įgyvendintą v1.2 versijoje.
+Programa leidžia skaityti studentų duomenis, juos apdoroti, skaičiuoti galutinį balą (vidurkiu arba mediana), rūšiuoti, generuoti failus ir atvaizduoti lenteles.
+
+## Abstrakti bazinė klasė „Žmogus“
+
+Klasė Zmogus yra sukurta kaip abstrakti, nes joje yra _pure virtual_ metodas:
+```bash
+virtual void print() const = 0;
+```
+
+Tai reiškia, kad
+
+- Žmogaus objektų neįmanoma sukurti tiesiogiai.
+- Ši klasė apibrėžia bendrus laukus (vardas, pavarde) ir bendrą sąsają visoms išvestinėms klasėms.
+
+Abstrakti bazinė klasė leidžia aiškiai atskirti bendrą žmogaus informaciją nuo studentui specifinių duomenų (namų darbų, egzamino, galutinio balo skaičiavimo).
+
+## Demonstracija: kodėl „Žmogus“ objekto kurti negalima
+
+Projekto testavimo dalyje yra tokie du eilučių pavyzdžiai:
+```bash
+Zmogus z;
+Zmogus* ptr = new Zmogus();
+```
+
+Kai šiuos komentarus nuimame, gaunamas kompiliavimo erroras, nes abstrakti klasė negali būti instancijuojama.
+Tai yra reikalaujama demonstracija, jog objektų kūrimas neįmanomas. <br>
+<img width="590" height="185" alt="image" src="https://github.com/user-attachments/assets/31d41fde-7cc0-4764-b3ca-0c1deb6e92f9" />
+
+
+## Išvestinė klasė „Studentas“
+
+Studentas paveldi Zmogus:
+```bash
+class Studentas : public Zmogus
+```
+
+Papildomai turi: namų darbų vektorių, egzamino rezultatą, galutinio balo skaičiavimo funkcijas, print() _override_’ą kuris yra skirtas perrašyti _pure virtual_ metodą.
+
 # v1.2
 ## Rule of 3
 ### 1. **Kopijavimo konstruktorius**
