@@ -14,30 +14,50 @@
 
 using namespace std;
 
-class Studentas {
-    private:
+//abstract klase (turi pure virtual function)
+class Zmogus{
+    protected:
         string vardas_;
         string pavarde_;
+
+    public:
+        Zmogus() = default;
+
+        virtual ~Zmogus() = default;
+
+        Zmogus(const string& vardas, const string& pavarde):
+            vardas_(vardas), pavarde_(pavarde){}
+
+        inline string vardas() const { return vardas_; }
+        inline string pavarde() const { return pavarde_; }
+
+        void setVardas(const string& v) { vardas_ = v; }
+        void setPavarde(const string& p) { pavarde_ = p; }
+
+        //pure virtual function
+        virtual void print() const = 0;
+};  
+
+class Studentas: public Zmogus {
+    private:
         vector<int> namu_darbai_;
         int egzaminas_;
         double galutinis_balas_;
 
     public:
         //konstruktoriai <- pastato musu objekta ir ji automatiskai callinama
-        Studentas(): egzaminas_(0), galutinis_balas_(0.0){}
+        Studentas(): 
+            Zmogus(), egzaminas_(0), galutinis_balas_(0.0){}
         
-        Studentas(const string& vard, const string& pav): Studentas()
-        {   
-            vardas_ = vard;
-            pavarde_ = pav;
-        }
-           
+        Studentas(const string& vardas, const string& pavarde):
+            Zmogus(vardas, pavarde), egzaminas_(0), galutinis_balas_(0.0){}
+
 
         //desktruktorius
         //(RULE OF 3: 1)
         ~Studentas(){
-            vardas_.clear();
-            pavarde_.clear();
+            // vardas_.clear();
+            // pavarde_.clear();
             namu_darbai_.clear();
             egzaminas_ = 0 ;
             galutinis_balas_ = 0;
@@ -50,8 +70,8 @@ class Studentas {
         Studentas& operator=(const Studentas& other)
             {
             if (this != &other) {
-                vardas_ = other.vardas_;
-                pavarde_ = other.pavarde_;
+                // vardas_ = other.vardas_;
+                // pavarde_ = other.pavarde_;
                 namu_darbai_ = other.namu_darbai_;
                 egzaminas_ = other.egzaminas_;
                 galutinis_balas_ = other.galutinis_balas_;
@@ -60,15 +80,11 @@ class Studentas {
             }
 
         //grazinti privaciom reiksmem
-        inline string vardas() const { return vardas_; }
-        inline string pavarde() const { return pavarde_; }
         inline double galutinis_balas() const { return galutinis_balas_; }
         inline int egzaminas() const { return egzaminas_; }
         inline vector<int> namu_darbai() const { return namu_darbai_; }
 
         //nustato reiksmes
-        void setVardas(const string& v) { vardas_ = v; }
-        void setPavarde(const string& p) { pavarde_ = p; }
         void setEgzaminas(int e) { egzaminas_ = e; }
         void setNamuDarbai(const vector<int>& nd) { namu_darbai_ = nd; }
 
@@ -114,3 +130,5 @@ void file_nuskaitymas_list(string path, string rezultato_tipas, int rezimas, int
 void lenteles_atvaizdavimas_list_file(string tipas, const list<Studentas>& student_vector);
 template<typename F>
 void lentele_list_file(const list<Studentas>& stud_vector, const string& header, F function, std::ostream& out);
+
+double vidurkis(std::vector<int> v);
