@@ -1,5 +1,12 @@
 #include "header.h"
 
+double vidurkis(vector<int> v){
+            double s = 0;
+            for (int x : v) s += x;
+            return s / v.size();
+        }
+
+
 double mean_student(const Studentas& s) {
     return mean_calculation(s.namu_darbai());
 }

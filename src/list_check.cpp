@@ -32,6 +32,36 @@ int main(){
 
     rezimas = ivadas();
 
+    if(rezimas == 0){
+        Studentas a;
+        a.setVardas("Marija");
+        a.setEgzaminas(10);
+        a.setNamuDarbai({8, 6, 5});
+
+        a.skaiciuotiGalutini(vidurkis);
+
+        //Kopijavimo konstruktorius:
+        Studentas b(a);             
+        Studentas c; 
+        
+        //Kopijavimo priskirimo konstruktorius
+        c = a;  
+
+        cout << "A prieš tai: " << a.vardas() << " " << a.galutinis_balas() << endl;
+        cout << "B prieš tai: " << b.vardas() << " " << b.galutinis_balas() << endl;
+        cout << "C prieš tai: " << c.vardas() << " " << c.galutinis_balas() << endl;
+
+        a.setVardas("Julius");
+        a.setEgzaminas(5);
+        a.setNamuDarbai({1, 1, 1});
+        a.skaiciuotiGalutini(vidurkis);
+
+        cout << "A po to:  " << a.vardas() << " " << a.galutinis_balas() << endl;
+        cout << "B po to:  " << b.vardas() << " " << b.galutinis_balas() << endl;
+        cout << "C po to:  " << c.vardas() << " " << c.galutinis_balas() << endl;
+
+    }
+
     if(rezimas == 4){
         cout << "Iveskite, kiek eiluciu norite, kad jusu file'e butu"<< endl;
         cin >> number;

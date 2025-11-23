@@ -7,6 +7,7 @@ int ivadas(){
     cout << "╔════════════════════════════════════════════════════════════╗\n";
     cout << "║                  STUDENTŲ REZULTATŲ SISTEMA                ║\n";
     cout << "╠════════════════════════════════════════════════════════════╣\n";
+    cout << "║  0    'Rule of 3' testas                                   ║\n";
     cout << "║  1    Įvesti viską rankiniu būdu                           ║\n";
     cout << "║  2    Vardas/pavardė ranka, pažymiai - atsitiktiniai       ║\n";
     cout << "║  3    Nuskaityti duomenis iš failo                         ║\n";
@@ -16,7 +17,7 @@ int ivadas(){
     cout << "\n";
 
     while (true) {
-        if (cin >> rezimas && rezimas >= 1 && rezimas <= 5) {
+        if (cin >> rezimas && rezimas >= 0 && rezimas <= 5) {
             break;
         }
         else{ 
