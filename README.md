@@ -115,6 +115,21 @@ Todėl:
 
 šis elgesys funkcionaliai atitinka Windows setup.exe reikalavimą „paleisti programą su administratoriaus teisėmis“.
 
+## Programos diegimo instrukcija (vartotojui)
+
+1. Atsisiųskite Setup.pkg (pridedama GitHub Release v3.0 skiltyje).
+2. Dukart spustelėkite failą.
+3. macOS paprašys administratoriaus slaptažodžio, nes programa diegiama į sisteminį katalogą.
+4. Įdiegimas sukurs katalogą:
+```bash
+/Applications/VU/Marija-Rapseviciute/
+```
+5. Įdiegimo pabaigoje automatiškai susikurs du alias’ai ant Desktop: program_vector, program_list
+6. Programą paleisite tiesiog dukart spustelėję alias.
+
+### Paaiškinimas (alias reikšmė)
+Alias = macOS „shortcut“, ekvivalenti aplikacijai (app). Tai nėra tikras file'as, o nuoroda į programą kuri kuri leidžia ją paleisti neatidarant tikro katalogo. Be to, pati nuoroda gali būti ant darbalaukio, "Dock", kur bet kur kitus.
+
 # v1.5
 
 Ši versija įgyvendina abstrakčią bazinę klasę Žmogus, iš jos išvestą klasę Studentas, bei pilnai palaiko Trejetuko (Rule of 3) taisyklę įgyvendintą v1.2 versijoje.
