@@ -1,0 +1,23 @@
+#!/bin/bash
+
+USER_HOME=$(eval echo ~"$SUDO_USER")
+INSTALL_DIR="/VU/Marija-Rapseviciute"
+osascript <<EOF
+tell application "Finder"
+    try
+        make alias file to POSIX file "$INSTALL_DIR/program_vector" at POSIX file "$USER_HOME/Desktop"
+    end try
+end tell
+EOF
+
+
+osascript <<EOF
+tell application "Finder"
+    try
+        make alias file to POSIX file "$INSTALL_DIR/program_list" at POSIX file "$USER_HOME/Desktop"
+    end try
+end tell
+EOF
+
+exit 0
+
