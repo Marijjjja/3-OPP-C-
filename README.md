@@ -1,3 +1,14 @@
+# v3.0
+### Trumpas programos pristatymas
+
+Ši programa įgyvendina studentų duomenų apdorojimo sistemą, skirtą: nuskaityti studentų informaciją, apskaičiuoti galutinius balus, rūšiuoti rezultatus, išvesti duomenis vartotojui. <br>
+
+Įgyvendintos dvi versijos:
+- Vector versija: duomenys saugomi std::vector
+- List versija: duomenys saugomi std::list
+
+Abi versijos kompiliuojamos atskirai naudojant Makefile.
+
 # v1.5
 
 Ši versija įgyvendina abstrakčią bazinę klasę Žmogus, iš jos išvestą klasę Studentas, bei pilnai palaiko Trejetuko (Rule of 3) taisyklę įgyvendintą v1.2 versijoje.
