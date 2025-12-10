@@ -9,6 +9,112 @@
 
 Abi versijos kompiliuojamos atskirai naudojant Makefile.
 
+Projekto struktūra: <br>
+```bash
+projektas/
+│
+├── src/                      # .cpp failai
+├── Include/                  # .h failai
+├── obj/                      # objektiniai failai (generuojami)
+├── bin/                      # galutiniai binarai (program_vector / program_list)
+├── installer-macos/          # MacOS Setup.pkg struktūra
+│   ├── payload/              # programos failai, kurie bus įdiegti
+│   └── scripts/              # postinstall skriptas (kuria alias)
+│
+├── Makefile
+└── README.md
+
+```
+
+### Kompiliavimas (su Makefile)
+
+Projektas turi standartinį Makefile, kuris sukuria dvi programos versijas:
+```bash
+make
+```
+
+Programos paleidimui:
+```bash
+make run_vector
+make run_list
+```
+## Detalus programos diegimo file'o (Setup.pkg) kurimo aprašas (macOS aplinkoje)
+Kadangi programos kūrimo ir testavimo aplinka yra macOS, šiame projekte Windows sistemos diegiklio (setup.exe / .msi) sukūrimas nėra techniškai galimas.
+Vietoje to realizuota funkcionaliai ekvivalentį Windows installer’iui atitinkanti macOS diegimo sistema, paremta pkgbuild įrankiu.
+Sukurtas Setup.pkg failas atitinka visus užduotyje pateiktus reikalavimus (instaliavimo kelias, administravimo teisės, nuorodų sukūrimas, programos pateikimas vartotojui).
+
+Lentelė, kuri apibendrina užduoties reikalavimus ir mano jos įgyvendinimą:
+
+| Užduoties reikalavimas                       | macOS realizacija                            |
+| -------------------------------------------- | -------------------------------------------- |
+| Setup.exe                                    | Setup.pkg                                    |
+| Įdiegti į C:\Program Files\VU\Vardas-Pavarde | /Applications/VU/Marija-Rapseviciute         |
+| Sukurti desktop shortcut                     | macOS Finder alias darbalaukyje              |
+| Start Menu shortcut                          | Programos įdiegimas Applications struktūroje |
+| Admin teisės                                 | macOS Installer automatiškai prašo admin     |
+
+
+### 1. Payload paruošimas
+
+Diegiklio generavimo procesas reikalauja aiškiai apibrėžtos katalogų struktūros. Viena iš jų — payload katalogas, kuriame turi būti pateikti visi failai, kuriuos diegiklis įdiegs į vartotojo sistemą.
+Šiame projekte payload kataloge talpinami galutiniai vykdomieji programos failai.
+
+Veiksmai atliekami iš projekto root katalogo:
+```bash
+mkdir -p installer-macos/payload
+cp bin/program_vector installer-macos/payload/
+cp bin/program_list installer-macos/payload/
+```
+### 2. Postinstall skriptas (shortcut kūrimas)
+macOS diegiklis leidžia vykdyti papildomus veiksmus po failų įdiegimo.
+Šiame projekte naudojamas postinstall skriptas, skirtas automatiškai sukurti darbalaukio alias (macOS atitikmuo Windows „shortcut“) į įdiegtus programos vykdomuosius failus.
+
+Skriptas patalpinamas kataloge:
+```bash
+installer-macos/scripts/postinstall
+```
+Failui suteikiamos vykdymo teisės:
+
+```bash
+chmod +x installer-macos/scripts/postinstall
+```
+
+Šis scenarijus automatiškai vykdomas paskutiniame diegiklio darbo etape ir užtikrina, kad vartotojo sąsajoje būtų sukurtos dvi programos paleidimo nuorodos.
+
+### 3. Diegiklio (Setup.pkg) generavimas naudojant pkgbuild
+Galutinis diegimo failas sukuriamas pkgbuild įrankiu, kuris suformuoja Setup.pkg paketą, atitinkantį macOS diegimo standartus.
+Komanda vykdoma iš katalogo installer-macos/:
+```bash
+pkgbuild \
+  --root payload \
+  --identifier lt.vu.marija.studentai \
+  --install-location /Applications/VU/Marija-Rapseviciute \
+  --scripts scripts \
+  Setup.pkg
+```
+
+Parametrų detalizacija:
+
+| Parametras           | Paskirtis                                              |
+| -------------------- | ------------------------------------------------------ |
+| `--root payload`     | Nurodo katalogą su įdiegtinais failais                 |
+| `--identifier`       | Unikalus paketo identifikatorius (reverse-DNS formato) |
+| `--install-location` | Tikslinis diegimo katalogas vartotojo sistemoje        |
+| `--scripts scripts`  | Katalogas su *postinstall* scenarijais                 |
+| `Setup.pkg`          | Sugeneruoto diegiklio failo pavadinimas                |
+
+
+Sugeneruotas failas Setup.pkg yra savarankiškas diegiklis, kurį galima įkelti į GitHub Release, testuoti ir pateikti vartotojams!
+
+### 4. Administravimo teisių suteikimo atitikimas
+
+macOS diegikliai (.pkg) natūraliai reikalauja administratoriaus autentifikacijos, kai failai diegiami į sistemos katalogus, tokius kaip /Applications.
+Todėl:
+- naudotojas automatiškai gauna administratoriaus dialogą diegiklio paleidimo metu;
+- įdiegta programa turi pilnas sistemos lygmens teises;
+
+šis elgesys funkcionaliai atitinka Windows setup.exe reikalavimą „paleisti programą su administratoriaus teisėmis“.
+
 # v1.5
 
 Ši versija įgyvendina abstrakčią bazinę klasę Žmogus, iš jos išvestą klasę Studentas, bei pilnai palaiko Trejetuko (Rule of 3) taisyklę įgyvendintą v1.2 versijoje.
